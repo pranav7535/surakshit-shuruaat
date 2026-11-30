@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surakshit Shuruaat — Safe Digital Beginnings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2A4A;
+    --ink-soft:#5B6B85;
+    --paper:#FAF6EA;
+    --paper-deep:#F1EAD6;
+    --line:#D9CFB0;
+    --marigold:#E2992F;
+    --marigold-deep:#B9781E;
+    --alert:#A93226;
+    --alert-bg:#F6E3DF;
+    --safe:#2F6F4E;
+    --safe-bg:#E3ECE3;
+    --white:#FFFDF7;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", "Noto Sans", -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img{max-width:100%;}
+  button{font-family:inherit;}
+
+  /* ===== Header ===== */
+  header.site{
+    background:var(--ink);
+    color:var(--paper);
+    padding:22px 24px 20px;
+    border-bottom:6px solid var(--marigold);
+  }
+  .site-inner{
+    max-width:1120px;
+    margin:0 auto;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .brand h1{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(1.5rem,3.2vw,2.1rem);
+    margin:0 0 4px;
+    letter-spacing:0.2px;
+  }
+  .brand p{
+    margin:0;
+    color:#C9D2E4;
+    font-size:0.95rem;
+    max-width:46ch;
+  }
+  .lang-toggle{
+    background:rgba(250,246,234,0.08);
+    border:1px solid rgba(250,246,234,0.4);
+    color:var(--paper);
+    padding:10px 18px;
+    border-radius:3px;
+    cursor:pointer;
+    font-size:0.88rem;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .lang-toggle:hover{background:rgba(250,246,234,0.18);}
+  .lang-toggle .arrow{color:var(--marigold);margin-right:4px;}
+
+  /* ===== Layout ===== */
+  .layout{
+    max-width:1120px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:250px 1fr;
+    gap:0;
+    align-items:start;
+  }
+  nav.ledger{
+    border-right:1px solid var(--line);
+    padding:22px 0 60px;
+    position:sticky;
+    top:0;
+  }
+  nav.ledger .nav-divider{
+    padding:16px 20px 6px;
+    font-size:0.74rem;
+    font-weight:700;
+    color:var(--ink-soft);
+    letter-spacing:0.3px;
+    border-top:1px solid var(--line);
+    margin-top:8px;
+  }
+  nav.ledger button.entry{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    text-align:left;
+    background:none;
+    border:none;
+    border-left:3px solid transparent;
+    padding:12px 20px;
+    cursor:pointer;
+    color:var(--ink-soft);
+    font-size:0.92rem;
+  }
+  nav.ledger button.entry .num{
+    font-family:var(--serif);
+    font-weight:600;
+    color:var(--ink-soft);
+    font-size:0.85rem;
+    min-width:20px;
+  }
+  nav.ledger button.entry.active{
+    border-left-color:var(--marigold);
+    background:var(--paper-deep);
+    color:var(--ink);
+    font-weight:600;
+  }
+  nav.ledger button.entry.active .num{color:var(--marigold-deep);}
+
+  main{padding:32px 28px 80px;min-width:0;}
+
+  /* ===== Home / grid views ===== */
+  .hero{
+    border-bottom:1px solid var(--line);
+    padding-bottom:26px;
+    margin-bottom:28px;
+  }
+  .hero h2{
+    font-family:var(--serif);
+    font-size:clamp(1.6rem,3vw,2.3rem);
+    margin:0 0 12px;
+    max-width:24ch;
+  }
+  .hero p{
+    max-width:62ch;
+    color:var(--ink-soft);
+    font-size:1.02rem;
+  }
+  .hero .stat-row{
+    display:flex;
+    gap:26px;
+    margin-top:20px;
+    flex-wrap:wrap;
+  }
+  .stat-row .stat b{
+    display:block;
+    font-family:var(--serif);
+    font-size:1.8rem;
+    color:var(--marigold-deep);
+  }
+  .stat-row .stat span{font-size:0.82rem;color:var(--ink-soft);}
+
+  .section-heading{
+    font-family:var(--serif);
+    font-size:1.2rem;
+    margin:0 0 14px;
+  }
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-bottom:34px;
+  }
+  .info-card{
+    background:var(--white);
+    padding:18px 18px 16px;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    min-height:140px;
+  }
+  .info-card .num{
+    font-family:var(--serif);
+    color:var(--marigold-deep);
+    font-size:0.85rem;
+    font-weight:600;
+  }
+  .info-card h3{
+    font-family:var(--serif);
+    font-size:1.08rem;
+    margin:0;
+    line-height:1.3;
+  }
+  .info-card p{margin:0;font-size:0.85rem;color:var(--ink-soft);flex:1;}
+
+  /* ===== Topic view ===== */
+  .topic-view .kicker{
+    font-family:var(--serif);
+    color:var(--marigold-deep);
+    font-size:0.95rem;
+    margin:0 0 6px;
+  }
+  .topic-view h2, .tool-view h2{
+    font-family:var(--serif);
+    font-size:clamp(1.5rem,3vw,2.1rem);
+    margin:0 0 16px;
+  }
+  .lede{
+    font-size:1.05rem;
+    max-width:66ch;
+    color:var(--ink);
+    border-left:3px solid var(--marigold);
+    padding-left:16px;
+    margin:0 0 30px;
+  }
+
+  .rules{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    border:1px solid var(--line);
+    margin-bottom:26px;
+  }
+  .rules .col{padding:18px 20px;}
+  .rules .col.do{background:var(--safe-bg);border-right:1px solid var(--line);}
+  .rules .col.dont{background:var(--alert-bg);}
+  .rules h4{
+    margin:0 0 10px;
+    font-family:var(--serif);
+    font-size:1rem;
+  }
+  .rules .col.do h4{color:var(--safe);}
+  .rules .col.dont h4{color:var(--alert);}
+  .rules ul{margin:0;padding:0;list-style:none;}
+  .rules li{
+    font-size:0.92rem;
+    padding:6px 0 6px 22px;
+    position:relative;
+    border-top:1px solid rgba(0,0,0,0.06);
+  }
+  .rules li:first-child{border-top:none;}
+  .rules .col.do li::before{content:"✓";position:absolute;left:0;color:var(--safe);font-weight:700;}
+  .rules .col.dont li::before{content:"✕";position:absolute;left:0;color:var(--alert);font-weight:700;}
+
+  .casefile{
+    position:relative;
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:20px 22px;
+    margin:0 0 34px;
+  }
+  .casefile::before{
+    content:attr(data-label);
+    position:absolute;
+    top:-11px;
+    left:18px;
+    background:var(--marigold);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:0.72rem;
+    padding:3px 10px;
+    letter-spacing:0.4px;
+  }
+  .casefile .case-title{font-family:var(--serif);font-weight:600;font-size:1.02rem;margin:6px 0 0;}
+  .casefile p{margin:6px 0 0;font-size:0.95rem;color:var(--ink);}
+  .casefile p.moral{margin-top:12px;color:var(--ink-soft);font-style:italic;font-size:0.9rem;}
+
+  /* ===== Quiz ===== */
+  .quiz-block{border-top:2px solid var(--ink);padding-top:22px;}
+  .quiz-block > h3{
+    font-family:var(--serif);
+    font-size:1.3rem;
+    margin:0 0 4px;
+  }
+  .quiz-block > .sub{color:var(--ink-soft);font-size:0.9rem;margin:0 0 22px;}
+  .q-item{
+    border:1px solid var(--line);
+    background:var(--white);
+    padding:16px 18px 14px;
+    margin-bottom:14px;
+  }
+  .q-item .q-text{font-weight:600;margin:0 0 10px;font-size:0.97rem;}
+  .q-item .opt{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:7px 4px;
+    cursor:pointer;
+    border-radius:2px;
+    font-size:0.92rem;
+  }
+  .q-item .opt:hover{background:var(--paper-deep);}
+  .q-item .opt input{margin-top:3px;accent-color:var(--ink);}
+  .q-item .feedback{
+    display:none;
+    margin-top:10px;
+    padding:10px 12px;
+    font-size:0.87rem;
+    border-left:3px solid var(--ink-soft);
+    background:var(--paper-deep);
+  }
+  .q-item.correct .feedback{display:block;border-left-color:var(--safe);}
+  .q-item.wrong .feedback{display:block;border-left-color:var(--alert);}
+  .q-item.correct .opt.chosen{background:var(--safe-bg);}
+  .q-item.wrong .opt.chosen{background:var(--alert-bg);}
+  .q-item.answered .opt.correct-answer{background:var(--safe-bg);font-weight:600;}
+
+  .quiz-actions{display:flex;align-items:center;gap:16px;margin-top:8px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    padding:12px 22px;
+    font-size:0.95rem;
+    font-weight:600;
+    cursor:pointer;
+    border-radius:2px;
+  }
+  .btn-primary:disabled{opacity:0.4;cursor:not-allowed;}
+  .btn-secondary{
+    background:none;
+    border:1px solid var(--ink);
+    color:var(--ink);
+    padding:10px 18px;
+    cursor:pointer;
+    border-radius:2px;
+    font-size:0.9rem;
+  }
+  .quiz-result{
+    display:none;
+    margin-top:22px;
+    padding:16px 18px;
+    border:1px solid var(--line);
+    background:var(--white);
+    font-size:0.97rem;
+  }
+  .quiz-result.show{display:block;}
+
+  /* ===== Scam Simulator ===== */
+  .sim-list{display:flex;flex-direction:column;gap:16px;}
+  .sim-card{border:1px solid var(--line);background:var(--white);padding:18px 20px;}
+  .sim-type-badge{
+    display:inline-block;
+    font-size:0.72rem;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:2px;
+    background:var(--paper-deep);
+    color:var(--ink-soft);
+    margin-bottom:12px;
+    letter-spacing:0.3px;
+  }
+  .sim-message{
+    font-size:0.95rem;
+    background:var(--paper);
+    border-left:3px solid var(--ink-soft);
+    padding:12px 16px;
+    margin-bottom:16px;
+    white-space:pre-wrap;
+    line-height:1.6;
+  }
+  .sim-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .sim-btn{
+    padding:10px 22px;
+    border:1px solid var(--ink);
+    background:none;
+    cursor:pointer;
+    border-radius:2px;
+    font-weight:600;
+    font-size:0.9rem;
+    color:var(--ink);
+  }
+  .sim-btn.scam-btn:hover{background:var(--alert-bg);}
+  .sim-btn.safe-btn:hover{background:var(--safe-bg);}
+  .sim-btn:disabled{opacity:0.55;cursor:not-allowed;}
+  .sim-btn.chosen.scam-btn{background:var(--alert-bg);border-color:var(--alert);}
+  .sim-btn.chosen.safe-btn{background:var(--safe-bg);border-color:var(--safe);}
+  .sim-feedback{
+    display:none;
+    margin-top:14px;
+    padding:11px 14px;
+    font-size:0.88rem;
+    border-left:3px solid var(--ink-soft);
+    background:var(--paper-deep);
+  }
+  .sim-card.correct .sim-feedback{display:block;border-left-color:var(--safe);background:var(--safe-bg);}
+  .sim-card.wrong .sim-feedback{display:block;border-left-color:var(--alert);background:var(--alert-bg);}
+  .sim-feedback b{display:block;margin-bottom:3px;}
+
+  /* ===== Emergency Help ===== */
+  .helpline-box{
+    background:var(--ink);
+    color:var(--paper);
+    padding:24px 26px;
+    margin-bottom:30px;
+    display:flex;
+    align-items:center;
+    gap:22px;
+    flex-wrap:wrap;
+    border-left:6px solid var(--marigold);
+  }
+  .helpline-number{
+    font-family:var(--serif);
+    font-size:2.6rem;
+    font-weight:700;
+    color:var(--marigold);
+    line-height:1;
+  }
+  .helpline-text h4{margin:0 0 4px;font-family:var(--serif);font-size:1.05rem;}
+  .helpline-text p{margin:0;color:#C9D2E4;font-size:0.9rem;max-width:48ch;}
+
+  .emergency-steps{border-top:1px solid var(--line);}
+  .emergency-step{
+    display:flex;
+    gap:16px;
+    padding:16px 2px;
+    border-bottom:1px solid var(--line);
+  }
+  .emergency-step .step-num{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:1.1rem;
+    color:var(--marigold-deep);
+    min-width:30px;
+  }
+  .emergency-step p{margin:0;font-size:0.95rem;}
+
+
+  /* ===== Checklist completion message ===== */
+  .checklist-complete{
+    display:none;
+    margin:18px 0 0;
+    padding:18px 20px;
+    background:var(--safe-bg);
+    border:1px solid var(--safe);
+    border-left:5px solid var(--safe);
+    border-radius:4px;
+    color:var(--ink);
+  }
+  .checklist-complete.show{display:block;}
+  .checklist-complete .complete-title{
+    margin:0 0 4px;
+    font-family:var(--serif);
+    font-size:1.08rem;
+    font-weight:700;
+    color:var(--safe);
+  }
+  .checklist-complete p{
+    margin:0;
+    font-size:0.9rem;
+    color:var(--ink-soft);
+  }
+
+  /* ===== Checklist ===== */
+  .checklist-counter{
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    margin-bottom:18px;
+  }
+  .checklist-items{border:1px solid var(--line);background:var(--white);}
+  .checklist-item{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    padding:15px 18px;
+    border-top:1px solid var(--line);
+    cursor:pointer;
+  }
+  .checklist-item:first-child{border-top:none;}
+  .checklist-item input{margin-top:4px;width:18px;height:18px;accent-color:var(--ink);flex-shrink:0;}
+  .checklist-item.checked{background:var(--safe-bg);}
+  .checklist-item .ci-title{font-weight:600;font-size:0.96rem;margin:0 0 3px;}
+  .checklist-item .ci-desc{font-size:0.86rem;color:var(--ink-soft);margin:0;}
+
+  footer.site{
+    border-top:1px solid var(--line);
+    padding:24px;
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:0.82rem;
+  }
+
+  /* ===== Mobile ===== */
+  @media (max-width:820px){
+    .layout{grid-template-columns:1fr;}
+    nav.ledger{
+      position:static;
+      border-right:none;
+      border-bottom:1px solid var(--line);
+      padding:14px 0;
+      display:flex;
+      overflow-x:auto;
+      gap:2px;
+    }
+    nav.ledger .nav-divider{
+      border-top:none;
+      margin-top:0;
+      display:flex;
+      align-items:center;
+      padding:8px 10px 8px 16px;
+    }
+    nav.ledger button.entry{
+      flex:0 0 auto;
+      white-space:nowrap;
+      border-left:none;
+      border-bottom:3px solid transparent;
+      padding:8px 14px;
+    }
+    nav.ledger button.entry.active{border-bottom-color:var(--marigold);}
+    .rules{grid-template-columns:1fr;}
+    .rules .col.do{border-right:none;border-bottom:1px solid var(--line);}
+    main{padding:24px 18px 60px;}
+    .helpline-box{padding:20px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-inner">
+    <div class="brand">
+      <h1>Surakshit Shuruaat</h1>
+      <p id="tagline"></p>
+    </div>
+    <button class="lang-toggle" id="lang-toggle-btn"></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="ledger" id="nav"></nav>
+  <main id="main"></main>
+</div>
+
+<footer class="site" id="site-footer"></footer>
+
+<script>
+/* ============ CONTENT DATA ============ */
+
+const TOPICS = [
+{
+  id:"phone",
+  en:{
+    title:`Getting Your Smartphone Ready, Safely`,
+    short:`Screen locks, app sources, permissions and updates.`,
+    lede:`Your phone is now your bank branch, your ration office and your photo album, all in one. A handful of setup habits keep everything on it safe.`,
+    doList:[
+      `Set a screen lock (PIN, pattern or fingerprint) the day you get the phone`,
+      `Install apps only from the Google Play Store or Apple App Store`,
+      `Check what permissions an app asks for before accepting them`,
+      `Install security updates when prompted — they fix the holes scammers use`,
+      `Turn off Wi-Fi and Bluetooth when you're not using them in public places`
+    ],
+    dontList:[
+      `Don't install APK files sent on WhatsApp, even from known contacts`,
+      `Don't give a random app access to Contacts, SMS or Camera without a real reason`,
+      `Don't do banking or UPI payments over free public Wi-Fi`,
+      `Don't hand over your unlocked phone with banking apps open`,
+      `Don't keep postponing storage or security update prompts indefinitely`
+    ],
+    caseTitle:`The recharge app that read his messages`,
+    caseBody:`A shopkeeper installed an "extra features" recharge app that a customer shared on WhatsApp, instead of getting it from the Play Store. The app asked for permission to read SMS "to auto-fill OTPs." Within a day, money moved out of his UPI-linked account using OTPs the app quietly forwarded.`,
+    caseMoral:`The Play Store checks apps before listing them. A file shared on WhatsApp has been checked by no one.`
+  },
+  hi:{
+    title:`अपना स्मार्टफोन सुरक्षित तरीके से सेट करें`,
+    short:`स्क्रीन लॉक, ऐप डाउनलोड करने का सही तरीका, परमिशन और अपडेट।`,
+    lede:`अब आपका फोन ही आपकी बैंक शाखा है, राशन दफ़्तर है और फोटो एलबम भी — सब कुछ एक साथ। कुछ आसान आदतें अपनाकर आप इस सब को सुरक्षित रख सकते हैं।`,
+    doList:[
+      `फोन लेते ही स्क्रीन लॉक लगाएं (पिन, पैटर्न या फिंगरप्रिंट)`,
+      `ऐप हमेशा गूगल प्ले स्टोर या ऐपल ऐप स्टोर से ही डाउनलोड करें`,
+      `कोई भी परमिशन देने से पहले देखें कि ऐप क्या मांग रहा है`,
+      `जब भी सिक्योरिटी अपडेट आए, उसे इंस्टॉल करें — ये उन कमज़ोरियों को ठीक करता है जिनका फ़ायदा ठग उठाते हैं`,
+      `सार्वजनिक जगहों पर इस्तेमाल न करने पर Wi-Fi और Bluetooth बंद रखें`
+    ],
+    dontList:[
+      `व्हाट्सऐप पर भेजी गई APK फ़ाइल इंस्टॉल न करें, चाहे वह किसी जान-पहचान वाले ने ही क्यों न भेजी हो`,
+      `बिना ठोस वजह किसी भी ऐप को Contacts, SMS या Camera की परमिशन न दें`,
+      `मुफ़्त पब्लिक Wi-Fi पर बैंकिंग या UPI पेमेंट न करें`,
+      `बैंकिंग ऐप खुला रखकर अपना अनलॉक फोन किसी को न दें`,
+      `स्टोरेज या सिक्योरिटी अपडेट के मैसेज को बार-बार टालते न रहें`
+    ],
+    caseTitle:`वह रिचार्ज ऐप जो उसके मैसेज पढ़ रहा था`,
+    caseBody:`एक दुकानदार ने प्ले स्टोर की बजाय व्हाट्सऐप पर एक ग्राहक द्वारा भेजा गया "एक्स्ट्रा फ़ीचर वाला" रिचार्ज ऐप इंस्टॉल कर लिया। ऐप ने "OTP अपने आप भरने के लिए" SMS पढ़ने की परमिशन मांगी। एक ही दिन में, ऐप ने चुपचाप OTP आगे भेजकर उसके UPI खाते से पैसे निकाल लिए।`,
+    caseMoral:`प्ले स्टोर किसी भी ऐप को लिस्ट करने से पहले उसकी जांच करता है। व्हाट्सऐप पर भेजी गई फ़ाइल की जांच कोई नहीं करता।`
+  },
+  quiz:[
+    {correct:1,
+     en:{q:`Where is the safest place to download a new app?`,
+         opts:[`A link shared in a WhatsApp forward`,`Google Play Store or Apple App Store`,`A website offering a "free premium version"`,`An SMS link from an unknown number`],
+         explain:`Play Store and App Store review apps before listing them. Links, forwarded files and random websites are not checked by anyone.`},
+     hi:{q:`नया ऐप डाउनलोड करने की सबसे सुरक्षित जगह कौन सी है?`,
+         opts:[`व्हाट्सऐप फॉरवर्ड में भेजा गया लिंक`,`गूगल प्ले स्टोर या ऐपल ऐप स्टोर`,`'फ्री प्रीमियम वर्शन' देने वाली कोई वेबसाइट`,`किसी अनजान नंबर से आया SMS लिंक`],
+         explain:`प्ले स्टोर और ऐप स्टोर लिस्ट करने से पहले ऐप की जांच करते हैं। लिंक, फॉरवर्ड की गई फ़ाइलें और अनजान वेबसाइट की जांच कोई नहीं करता।`}},
+    {correct:1,
+     en:{q:`A new photo-editing app asks for permission to read your SMS messages. What should you do?`,
+         opts:[`Allow it — most apps ask for this`,`Deny it and think about whether the app really needs that access`,`Uninstall your banking app instead`,`Ignore the pop-up, it will go away`],
+         explain:`A photo editor has no real reason to read your SMS, where OTPs arrive. Permissions should match what the app actually does.`},
+     hi:{q:`एक नया फोटो-एडिटिंग ऐप आपके SMS पढ़ने की परमिशन मांगता है। आपको क्या करना चाहिए?`,
+         opts:[`परमिशन दे दें — ज़्यादातर ऐप यही मांगते हैं`,`परमिशन न दें और सोचें कि क्या ऐप को सच में इसकी ज़रूरत है`,`इसकी बजाय अपना बैंकिंग ऐप अनइंस्टॉल कर दें`,`पॉप-अप को नज़रअंदाज़ करें, वह अपने आप चला जाएगा`],
+         explain:`फोटो एडिटर को आपके SMS पढ़ने की कोई असली ज़रूरत नहीं है, क्योंकि वहीं OTP भी आते हैं। परमिशन हमेशा ऐप के असली काम से मेल खानी चाहिए।`}},
+    {correct:1,
+     en:{q:`Why avoid UPI or net banking on free public Wi-Fi, such as at a bus stand?`,
+         opts:[`It's slower than mobile data`,`Public Wi-Fi networks can be unsafe and data may be intercepted`,`It doesn't support banking apps`,`It uses more battery`],
+         explain:`Open public networks are easier for someone else to snoop on. Save banking for your own mobile data or trusted home Wi-Fi.`},
+     hi:{q:`बस स्टैंड जैसी जगह के मुफ़्त पब्लिक Wi-Fi पर UPI या नेट बैंकिंग से क्यों बचना चाहिए?`,
+         opts:[`यह मोबाइल डेटा से धीमा होता है`,`पब्लिक Wi-Fi नेटवर्क असुरक्षित हो सकते हैं और डेटा बीच में चुराया जा सकता है`,`यह बैंकिंग ऐप को सपोर्ट नहीं करता`,`इसमें बैटरी ज़्यादा खर्च होती है`],
+         explain:`खुले पब्लिक नेटवर्क पर कोई और आसानी से आपका डेटा देख सकता है। बैंकिंग के लिए अपना मोबाइल डेटा या भरोसेमंद घर का Wi-Fi ही इस्तेमाल करें।`}},
+    {correct:1,
+     en:{q:`A relative wants to "just make one call" on your phone, which is logged into your UPI app. What's the safer habit?`,
+         opts:[`Hand it over unlocked, it's a relative`,`Dial the number yourself and hand over just the call, keeping the banking apps closed`,`Refuse to ever lend your phone to anyone`,`Log out of every single app first, every time`],
+         explain:`You can still be helpful without leaving sensitive apps open and reachable to anyone holding the phone.`},
+     hi:{q:`आपका कोई रिश्तेदार आपके फोन से "बस एक कॉल" करना चाहता है, जिसमें आपका UPI ऐप लॉग-इन है। सुरक्षित आदत क्या है?`,
+         opts:[`फोन अनलॉक करके दे दें, आखिर रिश्तेदार ही है`,`खुद नंबर डायल करें और सिर्फ कॉल दें, बैंकिंग ऐप बंद रखें`,`फोन कभी किसी को न दें`,`हर बार पहले हर ऐप से लॉग-आउट करें`],
+         explain:`फोन पकड़ने वाले के लिए संवेदनशील ऐप खुले छोड़े बिना भी आप मदद कर सकते हैं।`}},
+    {correct:1,
+     en:{q:`A security update notification appears on your phone. What should you do?`,
+         opts:[`Postpone it forever, updates are optional`,`Install it — updates often fix safety weaknesses that scammers exploit`,`Only install it if the phone is old`,`Delete the notification`],
+         explain:`Security updates regularly patch exactly the weaknesses that scam apps and links try to exploit.`},
+     hi:{q:`आपके फोन पर सिक्योरिटी अपडेट का नोटिफिकेशन आता है। आपको क्या करना चाहिए?`,
+         opts:[`हमेशा के लिए टाल दें, अपडेट ज़रूरी नहीं है`,`इंस्टॉल करें — अपडेट अक्सर वे कमज़ोरियां ठीक करते हैं जिनका फ़ायदा ठग उठाते हैं`,`सिर्फ तभी इंस्टॉल करें जब फोन पुराना हो`,`नोटिफिकेशन डिलीट कर दें`],
+         explain:`सिक्योरिटी अपडेट अक्सर ठीक उन्हीं कमज़ोरियों को ठीक करते हैं जिनका फ़ायदा स्कैम ऐप और लिंक उठाने की कोशिश करते हैं।`}}
+  ]
+},
+{
+  id:"upi",
+  en:{
+    title:`UPI & Digital Payments`,
+    short:`PINs, QR codes, and the one rule that protects your money.`,
+    lede:`UPI moves money in seconds — which means a mistake or a scam empties an account just as fast. One rule protects almost everything else: your UPI PIN is only for sending money, never for receiving it.`,
+    doList:[
+      `Remember: entering your PIN is only needed to send or pay money, never to receive it`,
+      `Check the receiver's name on the confirmation screen before approving any payment`,
+      `Set a daily UPI transaction limit that matches your normal use`,
+      `Read a "collect request" carefully — who is asking, and how much — before entering your PIN`,
+      `Report a wrong or fraudulent transaction to your bank immediately using "Raise dispute" in the app`
+    ],
+    dontList:[
+      `Don't enter your PIN to "receive" a payment, refund, or prize — that only pays money out`,
+      `Don't scan a QR code someone sends you to "give you" money`,
+      `Don't share your UPI PIN, OTP or screen with anyone claiming to be "bank support"`,
+      `Don't trust a caller-ID name alone; it can be faked`,
+      `Don't keep your whole savings in the account linked to daily UPI use`
+    ],
+    caseTitle:`Scan to receive, or so she thought`,
+    caseBody:`A woman selling an item on a classifieds app was told by a "buyer" to scan a QR code to receive the payment. She scanned it and entered her PIN as the app prompted — and ₹15,000 was withdrawn from her account instead of deposited.`,
+    caseMoral:`No legitimate payment into your account ever needs you to scan a code or type your PIN. Money only leaves your account with your PIN — it never needs it to arrive.`
+  },
+  hi:{
+    title:`UPI और डिजिटल पेमेंट`,
+    short:`PIN, QR कोड, और वह एक नियम जो आपके पैसे को सुरक्षित रखता है।`,
+    lede:`UPI कुछ ही सेकंड में पैसे भेज देता है — यानी कोई गलती या स्कैम भी उतनी ही तेज़ी से आपका खाता खाली कर सकता है। एक नियम बाकी सबको सुरक्षित रखता है: आपका UPI PIN सिर्फ पैसे भेजने के लिए है, पैसे पाने के लिए कभी नहीं।`,
+    doList:[
+      `याद रखें: PIN डालना सिर्फ पैसे भेजने/पेमेंट के लिए ज़रूरी है, पैसे पाने के लिए कभी नहीं`,
+      `कोई भी पेमेंट अप्रूव करने से पहले कन्फर्मेशन स्क्रीन पर पाने वाले का नाम चेक करें`,
+      `अपने रोज़ के इस्तेमाल के हिसाब से डेली UPI ट्रांज़ैक्शन लिमिट सेट करें`,
+      `'कलेक्ट रिक्वेस्ट' को ध्यान से पढ़ें — कौन मांग रहा है और कितना — PIN डालने से पहले`,
+      `गलत या फ्रॉड ट्रांज़ैक्शन की शिकायत तुरंत ऐप में 'Raise dispute' से अपने बैंक को करें`
+    ],
+    dontList:[
+      `पेमेंट, रिफंड या इनाम 'पाने' के लिए कभी PIN न डालें — यह सिर्फ पैसे भेजने का काम करता है`,
+      `कोई आपको QR कोड भेजकर 'पैसे देने' को कहे, तो उसे स्कैन न करें`,
+      `अपना UPI PIN, OTP या स्क्रीन किसी 'बैंक सपोर्ट' बताने वाले के साथ शेयर न करें`,
+      `सिर्फ कॉलर-ID के नाम पर भरोसा न करें; यह फ़र्ज़ी भी हो सकता है`,
+      `रोज़ के UPI इस्तेमाल वाले खाते में अपनी पूरी बचत न रखें`
+    ],
+    caseTitle:`स्कैन करके पैसे पाने का झांसा`,
+    caseBody:`एक महिला ने क्लासिफाइड्स ऐप पर सामान बेचा। "खरीदार" ने कहा कि पैसे पाने के लिए QR कोड स्कैन करें। उसने स्कैन करके ऐप के कहने पर PIN डाल दिया — और उसके खाते से ₹15,000 पाने की बजाय निकल गए।`,
+    caseMoral:`आपके खाते में पैसे आने के लिए कभी QR कोड स्कैन करने या PIN डालने की ज़रूरत नहीं होती। PIN से सिर्फ पैसे बाहर जाते हैं — पैसे आने के लिए इसकी कभी ज़रूरत नहीं होती।`
+  },
+  quiz:[
+    {correct:2,
+     en:{q:`To RECEIVE money into your UPI account, what do you need to enter?`,
+         opts:[`Your UPI PIN`,`The sender's OTP`,`Nothing — receiving money never needs a PIN`,`Your ATM PIN`],
+         explain:`Receiving money is automatic. Any screen asking for your PIN to "receive" a payment is trying to make you pay.`},
+     hi:{q:`अपने UPI खाते में पैसे पाने के लिए, आपको क्या डालना होता है?`,
+         opts:[`आपका UPI PIN`,`भेजने वाले का OTP`,`कुछ नहीं — पैसे पाने के लिए कभी PIN की ज़रूरत नहीं होती`,`आपका ATM PIN`],
+         explain:`पैसे पाना अपने आप हो जाता है। जो भी स्क्रीन 'पैसे पाने' के लिए PIN मांगे, वह असल में आपसे पैसे भरवाने की कोशिश कर रही है।`}},
+    {correct:1,
+     en:{q:`A "buyer" sends you a QR code and asks you to scan it to receive payment for something you sold. What should you do?`,
+         opts:[`Scan it and enter your PIN as instructed`,`Refuse — receiving money never requires scanning a code or entering a PIN`,`Scan it but enter a wrong PIN first to test it`,`Ask them to send the QR code twice for confirmation`],
+         explain:`This is one of the most common UPI scams. Scanning + PIN always debits your account, never credits it.`},
+     hi:{q:`कोई "खरीदार" आपको QR कोड भेजकर कहता है कि बेचे गए सामान का पैसा पाने के लिए उसे स्कैन करें। आपको क्या करना चाहिए?`,
+         opts:[`स्कैन करें और कहे अनुसार PIN डालें`,`मना करें — पैसे पाने के लिए कभी QR कोड स्कैन या PIN डालने की ज़रूरत नहीं होती`,`स्कैन करें पर पहले गलत PIN डालकर टेस्ट करें`,`खरीदार से दोबारा QR कोड भेजने को कहें`],
+         explain:`यह UPI का सबसे आम स्कैम है। स्कैन करना + PIN डालना हमेशा आपके खाते से पैसे निकालता है, कभी पैसे नहीं देता।`}},
+    {correct:1,
+     en:{q:`You get a "collect request" for ₹9,999 from an unknown name, claiming to be a refund. What should you do?`,
+         opts:[`Approve it quickly before it expires`,`Decline it — a refund is paid TO you and never needs you to approve a debit`,`Approve it and check your balance after`,`Forward the request to a friend to check`],
+         explain:`A collect request is a request to take money from you. Real refunds don't ask you to approve anything.`},
+     hi:{q:`आपको एक अनजान नाम से ₹9,999 की "कलेक्ट रिक्वेस्ट" आती है, जो रिफंड होने का दावा करती है। आपको क्या करना चाहिए?`,
+         opts:[`एक्सपायर होने से पहले जल्दी अप्रूव करें`,`मना करें — रिफंड आपको मिलता है, इसके लिए आपको डेबिट अप्रूव करने की ज़रूरत नहीं होती`,`अप्रूव करें और बाद में बैलेंस चेक करें`,`रिक्वेस्ट किसी दोस्त को फॉरवर्ड करके चेक करवाएं`],
+         explain:`कलेक्ट रिक्वेस्ट का मतलब है कि आपसे पैसे लिए जा रहे हैं। असली रिफंड के लिए आपको कुछ भी अप्रूव करने की ज़रूरत नहीं होती।`}},
+    {correct:1,
+     en:{q:`Someone calls claiming to be from your bank and asks for your UPI PIN to "verify" a suspicious transaction. What should you do?`,
+         opts:[`Share the PIN since they already know your account details`,`Never share it — banks never ask for your PIN or OTP over a call`,`Share only the last two digits`,`Share it, but ask them to call back in 10 minutes first`],
+         explain:`Knowing some of your details doesn't make a caller genuine — that information can be leaked or guessed elsewhere.`},
+     hi:{q:`कोई कॉल करके खुद को बैंक से बताता है और संदिग्ध ट्रांज़ैक्शन "वेरिफाई" करने के लिए आपका UPI PIN मांगता है। आपको क्या करना चाहिए?`,
+         opts:[`PIN बता दें, उसे पहले से आपकी डिटेल्स पता हैं`,`कभी न बताएं — बैंक कभी फोन पर PIN या OTP नहीं मांगता`,`सिर्फ आखिरी दो अंक बताएं`,`PIN बताएं, पर पहले उसे 10 मिनट बाद कॉल करने को कहें`],
+         explain:`कॉलर को आपकी कुछ जानकारी पता होना उसे असली नहीं बनाता — यह जानकारी कहीं और से लीक या अंदाज़ा लगाकर भी पता चल सकती है।`}},
+    {correct:1,
+     en:{q:`What's a sensible habit for the account you use for everyday UPI payments?`,
+         opts:[`Keep your entire savings in it for convenience`,`Keep only what you need for regular spending, and move savings elsewhere`,`Link it to as many payment apps as possible`,`Set no transaction limit so payments never fail`],
+         explain:`Limiting what's exposed to daily transactions reduces how much a single mistake or scam can cost you.`},
+     hi:{q:`रोज़ के UPI पेमेंट के लिए इस्तेमाल होने वाले खाते के लिए समझदारी वाली आदत क्या है?`,
+         opts:[`सुविधा के लिए पूरी बचत उसी खाते में रखें`,`रोज़ के खर्च जितना ही रखें, बाकी बचत कहीं और रखें`,`जितने हो सकें उतने पेमेंट ऐप उससे जोड़ें`,`कोई ट्रांज़ैक्शन लिमिट न रखें ताकि पेमेंट कभी फेल न हो`],
+         explain:`रोज़ के इस्तेमाल वाले खाते में कम रकम रखने से किसी गलती या स्कैम में नुकसान सीमित रहता है।`}}
+  ]
+},
+{
+  id:"gov",
+  en:{
+    title:`Government e-Services`,
+    short:`DigiLocker, Aadhaar and spotting lookalike scheme sites.`,
+    lede:`DigiLocker, UMANG and state scheme portals let you fetch documents and apply for benefits without visiting an office — but only if you're on the real site, not a copy built to collect your Aadhaar and bank details.`,
+    doList:[
+      `Check the address carefully: official Indian government sites end in .gov.in or .nic.in`,
+      `Download government apps (DigiLocker, UMANG, mAadhaar) only from the Play Store/App Store`,
+      `Use Aadhaar masking (showing only the last 4 digits) for non-banking purposes`,
+      `Use DigiLocker to store verified copies of documents like PAN and driving licence`,
+      `Cross-check a "government scheme" website against the official portal or a trusted news source`
+    ],
+    dontList:[
+      `Don't enter Aadhaar, PAN or bank details on a site reached through a WhatsApp/SMS link promising a payout`,
+      `Don't pay any "processing fee" to receive a government subsidy`,
+      `Don't share your Aadhaar OTP with anyone helping you "on call" to finish e-KYC`,
+      `Don't trust a site just because it shows a government emblem image — logos are easy to copy`,
+      `Don't give your full Aadhaar number where a masked copy is legally enough`
+    ],
+    caseTitle:`A payout link that wasn't from the government`,
+    caseBody:`A farmer got an SMS claiming he was eligible for a crop insurance payout and needed to "verify" his Aadhaar and bank account through a link. The page looked identical to a real portal, but the address was a lookalike domain, not .gov.in. He entered his details and later found unauthorized transactions on his account.`,
+    caseMoral:`Genuine government payouts (DBT) arrive automatically in your linked bank account. You're never asked to enter your PIN on a link to "unlock" money.`
+  },
+  hi:{
+    title:`सरकारी ई-सेवाएं`,
+    short:`डिजीलॉकर, आधार, और नकली स्कीम वेबसाइट पहचानना।`,
+    lede:`डिजीलॉकर, उमंग (UMANG) और राज्य स्कीम पोर्टल दफ़्तर गए बिना दस्तावेज़ पाने और स्कीम में आवेदन करने देते हैं — लेकिन सिर्फ तभी जब आप असली वेबसाइट पर हों, न कि किसी नकली कॉपी पर जो आपका आधार और बैंक डिटेल्स चुराने के लिए बनाई गई है।`,
+    doList:[
+      `वेबसाइट का पता ध्यान से देखें: असली भारत सरकार की वेबसाइट .gov.in या .nic.in पर खत्म होती है`,
+      `सरकारी ऐप (डिजीलॉकर, उमंग, mAadhaar) सिर्फ प्ले स्टोर/ऐप स्टोर से डाउनलोड करें`,
+      `बैंकिंग के अलावा जगहों पर मास्क्ड आधार (सिर्फ आखिरी 4 अंक दिखाने वाला) इस्तेमाल करें`,
+      `PAN, ड्राइविंग लाइसेंस जैसे वेरिफाइड दस्तावेज़ डिजीलॉकर में रखें`,
+      `किसी 'सरकारी स्कीम' वेबसाइट को असली पोर्टल या भरोसेमंद न्यूज़ स्रोत से क्रॉस-चेक करें`
+    ],
+    dontList:[
+      `व्हाट्सऐप/SMS लिंक से मिले 'पैसे' के वादे पर आधार, PAN या बैंक डिटेल्स न डालें`,
+      `सब्सिडी पाने के लिए कोई भी 'प्रोसेसिंग फ़ीस' न दें`,
+      `e-KYC पूरा करने में 'मदद' करने वाले किसी व्यक्ति के साथ आधार OTP शेयर न करें`,
+      `किसी वेबसाइट को सिर्फ सरकारी चिन्ह की तस्वीर होने से भरोसेमंद न मानें — लोगो कॉपी करना आसान है`,
+      `जहां मास्क्ड आधार काफ़ी है, वहां पूरा आधार नंबर न दें`
+    ],
+    caseTitle:`एक ऐसा पेआउट लिंक जो सरकार का नहीं था`,
+    caseBody:`एक किसान को SMS आया कि उसे फ़सल बीमा का पेआउट मिलने वाला है और पाने के लिए आधार व बैंक खाता "वेरिफाई" करना होगा। पेज बिल्कुल असली पोर्टल जैसा दिखता था, पर उसका पता .gov.in नहीं था। उसने डिटेल्स डाल दीं और बाद में खाते से अनाधिकृत लेन-देन पाया।`,
+    caseMoral:`असली सरकारी पेआउट (DBT) आपके लिंक्ड बैंक खाते में अपने आप आते हैं। पैसे 'अनलॉक' करने के लिए आपसे कभी PIN नहीं मांगा जाता।`
+  },
+  quiz:[
+    {correct:1,
+     en:{q:`Which address is most likely to be an official Indian government website?`,
+         opts:[`sarkariyojana-benefit.info`,`incometax.gov.in`,`govt-schemes-apply.net`,`aadhaar-verify-now.com`],
+         explain:`Genuine Indian government sites use the .gov.in or .nic.in domain endings, not lookalike names.`},
+     hi:{q:`कौन सा पता असली भारत सरकार की वेबसाइट होने की सबसे ज़्यादा संभावना रखता है?`,
+         opts:[`sarkariyojana-benefit.info`,`incometax.gov.in`,`govt-schemes-apply.net`,`aadhaar-verify-now.com`],
+         explain:`असली भारत सरकार की वेबसाइट .gov.in या .nic.in पर खत्म होती है, न कि नकली नामों पर।`}},
+    {correct:1,
+     en:{q:`An SMS link says you're eligible for a subsidy and must "verify" your Aadhaar and bank PIN to receive it. What's true?`,
+         opts:[`This is normal procedure for all payouts`,`Genuine payouts go directly into your linked bank account without needing your PIN on a link`,`You should enter the details quickly before the offer expires`,`Only the Aadhaar number is needed, not the PIN`],
+         explain:`Direct Benefit Transfer (DBT) payments are automatic. Any link asking you to "unlock" a payout with your PIN is a scam pattern.`},
+     hi:{q:`एक SMS लिंक कहता है कि आप सब्सिडी के हकदार हैं और पाने के लिए आधार व बैंक PIN "वेरिफाई" करना होगा। सच क्या है?`,
+         opts:[`यह सभी पेआउट के लिए सामान्य प्रक्रिया है`,`असली पेआउट लिंक्ड बैंक खाते में बिना PIN डलवाए अपने आप आ जाते हैं`,`ऑफर खत्म होने से पहले जल्दी डिटेल्स डाल देनी चाहिए`,`सिर्फ आधार नंबर चाहिए, PIN नहीं`],
+         explain:`DBT (डायरेक्ट बेनिफिट ट्रांसफर) पेमेंट अपने आप आते हैं। जो भी लिंक PIN डलवाकर पेआउट 'अनलॉक' करने को कहे, वह स्कैम पैटर्न है।`}},
+    {correct:1,
+     en:{q:`What is DigiLocker mainly used for?`,
+         opts:[`Making UPI payments`,`Storing and sharing verified copies of official documents online`,`Booking government job interviews`,`Blocking spam calls`],
+         explain:`DigiLocker is a document locker for verified IDs and certificates, accepted as valid proof in many places.`},
+     hi:{q:`डिजीलॉकर मुख्य रूप से किसके लिए इस्तेमाल होता है?`,
+         opts:[`UPI पेमेंट करने के लिए`,`असली दस्तावेज़ों की वेरिफाइड कॉपी ऑनलाइन रखने और शेयर करने के लिए`,`सरकारी नौकरी के इंटरव्यू बुक करने के लिए`,`स्पैम कॉल ब्लॉक करने के लिए`],
+         explain:`डिजीलॉकर एक डॉक्यूमेंट लॉकर है, जिसमें वेरिफाइड ID और सर्टिफिकेट रखे जाते हैं, जो कई जगह वैध सबूत के तौर पर मान्य हैं।`}},
+    {correct:1,
+     en:{q:`A scheme website asks for a "processing fee" before releasing your subsidy. This is a sign of:`,
+         opts:[`Normal government procedure`,`Likely fraud — genuine subsidies don't charge a fee to release your own money`,`A discount scheme`,`A one-time registration tax`],
+         explain:`Real government subsidies are never released to you in exchange for an upfront payment.`},
+     hi:{q:`कोई स्कीम वेबसाइट सब्सिडी देने से पहले "प्रोसेसिंग फ़ीस" मांगती है। यह किसका संकेत है?`,
+         opts:[`सामान्य सरकारी प्रक्रिया`,`संभावित फ्रॉड — असली सब्सिडी के लिए आपका ही पैसा वापस पाने की कोई फ़ीस नहीं ली जाती`,`कोई डिस्काउंट स्कीम`,`एक बार वाला रजिस्ट्रेशन टैक्स`],
+         explain:`असली सरकारी सब्सिडी कभी भी पहले पैसा लेकर नहीं दी जाती।`}},
+    {correct:1,
+     en:{q:`When should you show your full, unmasked Aadhaar number instead of a masked copy?`,
+         opts:[`Whenever any shop or app asks for ID`,`Only when a specific service legally requires the full number — otherwise a masked copy usually suffices`,`Never, under any circumstance`,`Only if requested by SMS`],
+         explain:`Many everyday uses only need masked Aadhaar (last 4 digits). Save the full number for cases that genuinely require it.`},
+     hi:{q:`पूरा (बिना मास्क किया) आधार नंबर कब दिखाना चाहिए?`,
+         opts:[`जब भी कोई दुकान या ऐप ID मांगे`,`सिर्फ तब जब किसी सेवा को कानूनी तौर पर पूरा नंबर चाहिए हो — बाकी जगह मास्क्ड आधार काफ़ी है`,`कभी नहीं, किसी भी हालत में`,`सिर्फ SMS से मांगे जाने पर`],
+         explain:`ज़्यादातर रोज़मर्रा के कामों में सिर्फ मास्क्ड आधार (आखिरी 4 अंक) काफ़ी होता है। पूरा नंबर सिर्फ असली ज़रूरत पर ही दें।`}}
+  ]
+},
+{
+  id:"phishing",
+  en:{
+    title:`Spotting Phishing Links & Messages`,
+    short:`Urgency, lookalike links, and why ten seconds saves you.`,
+    lede:`Phishing messages copy the look and urgency of a real bank, courier company or office to rush you into clicking before you think. Slowing down for ten seconds defeats almost all of them.`,
+    doList:[
+      `Watch for urgency words like "immediately," "blocked," or "expires today" — these are red flags`,
+      `Long-press or hover over a link to preview the real address before tapping it`,
+      `Type your bank or government site's address directly into the browser instead of clicking a message link`,
+      `Verify an "account blocked" claim by calling the number printed on your card or passbook`,
+      `Report and delete suspicious SMS/WhatsApp messages, and block the sender`
+    ],
+    dontList:[
+      `Don't click short links (bit.ly, tinyurl) in unexpected messages — they hide the real destination`,
+      `Don't trust a message just because it carries your bank's logo or name`,
+      `Don't enter your card number, CVV, PIN or OTP on a page reached via a message link`,
+      `Don't act on scary urgency — real deadlines give you more than a few hours`,
+      `Don't assume a message is safe just because the sender's number looks like a bank's short code`
+    ],
+    caseTitle:`Two hours to "save" an account that was never at risk`,
+    caseBody:`A retired teacher received an SMS saying her bank KYC would be blocked within 2 hours unless she "updated" it via a link. The link opened a page identical to her bank's login. She entered her net-banking ID and password, and her account was accessed within minutes.`,
+    caseMoral:`Real KYC deadlines come with weeks of notice through your branch and passbook, not a two-hour SMS threat.`
+  },
+  hi:{
+    title:`फ़िशिंग लिंक और मैसेज पहचानना`,
+    short:`जल्दबाज़ी, नकली लिंक, और दस सेकंड रुकना आपको कैसे बचाता है।`,
+    lede:`फ़िशिंग मैसेज किसी असली बैंक, कूरियर कंपनी या दफ़्तर जैसा दिखने और जल्दबाज़ी दिखाने की कोशिश करते हैं, ताकि आप सोचे बिना क्लिक कर दें। सिर्फ दस सेकंड रुकना ज़्यादातर फ़िशिंग को बेकार कर देता है।`,
+    doList:[
+      `'तुरंत', 'ब्लॉक', 'आज ही खत्म' जैसे जल्दबाज़ी वाले शब्दों पर ध्यान दें — यह खतरे का संकेत है`,
+      `लिंक पर टैप करने से पहले उसे लॉन्ग-प्रेस करके या होवर करके असली पता देखें`,
+      `मैसेज के लिंक पर क्लिक करने की बजाय अपने बैंक/सरकारी वेबसाइट का पता खुद टाइप करें`,
+      `'खाता ब्लॉक' जैसे दावे को कार्ड या पासबुक पर छपे नंबर पर कॉल करके वेरिफाई करें`,
+      `संदिग्ध SMS/व्हाट्सऐप मैसेज रिपोर्ट करें, डिलीट करें, और भेजने वाले को ब्लॉक करें`
+    ],
+    dontList:[
+      `अनजान मैसेज में shortened लिंक (bit.ly, tinyurl) पर क्लिक न करें — ये असली पता छुपाते हैं`,
+      `सिर्फ बैंक का लोगो या नाम होने से मैसेज पर भरोसा न करें`,
+      `मैसेज के लिंक से खुले पेज पर कार्ड नंबर, CVV, PIN या OTP न डालें`,
+      `डरावनी जल्दबाज़ी पर तुरंत काम न करें — असली डेडलाइन कुछ घंटों से ज़्यादा समय देती है`,
+      `सिर्फ इसलिए भरोसा न करें कि नंबर बैंक के शॉर्ट कोड जैसा दिखता है`
+    ],
+    caseTitle:`जिस खाते को कोई खतरा था ही नहीं, उसे "बचाने" के लिए दो घंटे`,
+    caseBody:`एक रिटायर्ड टीचर को SMS आया कि 2 घंटे में उनकी बैंक KYC ब्लॉक हो जाएगी, जब तक लिंक से "अपडेट" न करें। लिंक पर बैंक के लॉगिन पेज जैसा ही पेज खुला। उन्होंने नेट-बैंकिंग ID और पासवर्ड डाल दिया, और कुछ ही मिनटों में उनके खाते तक पहुंच बना ली गई।`,
+    caseMoral:`असली KYC डेडलाइन हफ्तों पहले, शाखा और पासबुक के ज़रिए बताई जाती है, न कि 2 घंटे की SMS धमकी से।`
+  },
+  quiz:[
+    {correct:1,
+     en:{q:`Which of these is the strongest warning sign of a phishing message?`,
+         opts:[`It is written in simple language`,`It creates urgency ("act within 2 hours or your account will be blocked")`,`It mentions your bank's name`,`It arrives on a weekday`],
+         explain:`Manufactured urgency is designed to stop you from pausing to check — it's the single biggest tell.`},
+     hi:{q:`फ़िशिंग मैसेज का सबसे बड़ा खतरे का संकेत कौन सा है?`,
+         opts:[`यह आसान भाषा में लिखा है`,`यह जल्दबाज़ी पैदा करता है ('2 घंटे में कार्रवाई करें वरना खाता ब्लॉक हो जाएगा')`,`इसमें आपके बैंक का नाम है`,`यह किसी वर्किंग डे पर आता है`],
+         explain:`बनावटी जल्दबाज़ी इसलिए बनाई जाती है ताकि आप रुककर जांच न सकें — यह सबसे बड़ा संकेत है।`}},
+    {correct:1,
+     en:{q:`You get an SMS with a shortened link (like bit.ly/xyz123) claiming to be from your bank. What's the safest action?`,
+         opts:[`Click it to see where it goes`,`Don't click it — type your bank's known website address into the browser yourself`,`Reply "STOP" to the SMS`,`Forward it to family to check first`],
+         explain:`Shortened links hide their real destination. Going to the site yourself avoids that risk entirely.`},
+     hi:{q:`आपको एक shortened लिंक (जैसे bit.ly/xyz123) वाला SMS मिलता है जो आपके बैंक का होने का दावा करता है। सबसे सुरक्षित क्या है?`,
+         opts:[`देखने के लिए क्लिक करें`,`क्लिक न करें — अपने बैंक की जानी-पहचानी वेबसाइट खुद टाइप करके खोलें`,`SMS पर 'STOP' लिखकर जवाब दें`,`पहले परिवार को फॉरवर्ड करके चेक करवाएं`],
+         explain:`Shortened लिंक असली पता छुपा देते हैं। खुद वेबसाइट पर जाने से यह खतरा पूरी तरह टल जाता है।`}},
+    {correct:1,
+     en:{q:`A message claims your account will be permanently blocked in 2 hours unless you click a link. What should you do?`,
+         opts:[`Click immediately since time is short`,`Recognize the urgency as a red flag and verify by calling the number on your bank card`,`Take no action and never check at all`,`Share the link with the sender to confirm`],
+         explain:`Verifying through a number you already trust — not one from the message — confirms or rules out the threat safely.`},
+     hi:{q:`एक मैसेज दावा करता है कि लिंक पर क्लिक न करने पर 2 घंटे में आपका खाता हमेशा के लिए ब्लॉक हो जाएगा। आपको क्या करना चाहिए?`,
+         opts:[`समय कम है इसलिए तुरंत क्लिक करें`,`जल्दबाज़ी को खतरे का संकेत मानें और बैंक कार्ड पर छपे नंबर से वेरिफाई करें`,`कुछ भी न करें और कभी चेक न करें`,`भेजने वाले को लिंक वापस शेयर करके पुष्टि करें`],
+         explain:`आपके पहले से भरोसे वाले नंबर से वेरिफाई करना खतरे की पुष्टि या खंडन दोनों सुरक्षित तरीके से कर देता है।`}},
+    {correct:1,
+     en:{q:`A phishing page looks identical to your bank's real login page. What habit best protects you from landing there?`,
+         opts:[`Judge the page by how professional it looks`,`Always reach your bank's site by typing the address yourself or using a saved bookmark`,`Check if the page shows the bank's logo`,`Trust it if it asks for your OTP to "confirm" login`],
+         explain:`A copied page can look perfect. The safest habit is controlling how you arrive at the site in the first place.`},
+     hi:{q:`एक फ़िशिंग पेज बिल्कुल असली बैंक लॉगिन पेज जैसा दिखता है। वहां पहुंचने से बचने की सबसे अच्छी आदत क्या है?`,
+         opts:[`पेज कितना प्रोफेशनल दिखता है, उससे अंदाज़ा लगाएं`,`बैंक की वेबसाइट पर हमेशा खुद पता टाइप करके या सेव्ड बुकमार्क से जाएं`,`देखें कि पेज पर बैंक का लोगो है या नहीं`,`OTP मांगे जाने पर 'कन्फर्म' करने के लिए डाल दें`],
+         explain:`कॉपी किया हुआ पेज बिल्कुल असली जैसा दिख सकता है। सबसे सुरक्षित आदत यह है कि आप वेबसाइट पर पहुंचने का तरीका खुद तय करें।`}},
+    {correct:1,
+     en:{q:`Genuine banks and government departments typically:`,
+         opts:[`Ask for your PIN or OTP over SMS links to prevent account blocking`,`Give reasonable notice through official channels rather than a sudden SMS threat`,`Always use shortened links for official communication`,`Never contact customers at all`],
+         explain:`Legitimate notices come through official, verifiable channels — never a rushed link demanding your PIN or OTP.`},
+     hi:{q:`असली बैंक और सरकारी दफ़्तर आमतौर पर क्या करते हैं?`,
+         opts:[`खाता ब्लॉक रोकने के लिए SMS लिंक पर PIN या OTP मांगते हैं`,`अचानक SMS धमकी की बजाय भरोसेमंद माध्यमों से पहले से सूचना देते हैं`,`हमेशा शॉर्टन किए गए लिंक इस्तेमाल करते हैं`,`ग्राहकों से कभी संपर्क ही नहीं करते`],
+         explain:`असली सूचना भरोसेमंद, वेरिफाई किए जा सकने वाले माध्यमों से आती है — कभी भी जल्दबाज़ी में PIN या OTP मांगने वाले लिंक से नहीं।`}}
+  ]
+},
+{
+  id:"otp",
+  en:{
+    title:`OTP Safety`,
+    short:`Why the six-digit code is the one thing to never share.`,
+    lede:`An OTP (One-Time Password) is the one code that proves a transaction is really you — which is exactly why it's the single piece of information scammers try hardest to get.`,
+    doList:[
+      `Treat your OTP like cash — never say it aloud or type it anywhere except the transaction you started yourself`,
+      `Check what the OTP message says it's for before using it — if it doesn't match what you're doing, don't use it`,
+      `If you get an OTP you didn't request, contact your bank immediately`,
+      `Report a lost SIM or unexpected "no signal" issue to your operator right away`,
+      `Use an authenticator app or biometric login where available, not just SMS OTP`
+    ],
+    dontList:[
+      `Don't share an OTP over a phone call with anyone — not "bank staff," not "delivery agent," not "customer care"`,
+      `Don't read an OTP aloud on a video or voice call, even to someone who seems to be helping`,
+      `Don't enter an OTP into any app a caller told you to install "to fix an issue"`,
+      `Don't assume an OTP is safe to share just because the caller already knew your name or bank`,
+      `Don't ignore repeated unexpected OTPs — this usually means someone is actively trying to get in`
+    ],
+    caseTitle:`A refund that was really a withdrawal`,
+    caseBody:`A man received a call from someone claiming to be "customer care," following up on a complaint he never made, who said an OTP would arrive to "cancel" a wrong charge and asked him to read it out. The moment he shared it, ₹40,000 was debited.`,
+    caseMoral:`No refund, cancellation, or complaint has ever needed you to read an OTP to someone on a call — OTPs only confirm payments you make yourself.`
+  },
+  hi:{
+    title:`OTP की सुरक्षा`,
+    short:`छह अंकों का कोड कभी किसी को क्यों नहीं बताना चाहिए।`,
+    lede:`OTP (वन-टाइम पासवर्ड) वह कोड है जो साबित करता है कि लेन-देन सच में आप ही कर रहे हैं — इसीलिए यह वह एक जानकारी है जिसे पाने की सबसे ज़्यादा कोशिश ठग करते हैं।`,
+    doList:[
+      `OTP को पैसे जैसा समझें — इसे न ज़ोर से बोलें, न ही उस लेन-देन के अलावा कहीं और टाइप करें जो आपने खुद शुरू किया हो`,
+      `इस्तेमाल करने से पहले देखें कि OTP मैसेज किस लेन-देन के लिए है — अगर मेल न खाए तो इस्तेमाल न करें`,
+      `अगर बिना मांगे OTP आए, तो तुरंत अपने बैंक से संपर्क करें`,
+      `सिम गुम होने या अचानक 'नेटवर्क न मिलने' की समस्या तुरंत अपने ऑपरेटर को बताएं`,
+      `जहां उपलब्ध हो, सिर्फ SMS OTP की बजाय ऑथेंटिकेटर ऐप या बायोमेट्रिक लॉगिन इस्तेमाल करें`
+    ],
+    dontList:[
+      `OTP फोन कॉल पर किसी को न बताएं — चाहे वह 'बैंक स्टाफ', 'डिलीवरी एजेंट' या 'कस्टमर केयर' ही क्यों न बताए`,
+      `वीडियो या वॉइस कॉल पर OTP ज़ोर से न बोलें, भले ही सामने वाला मदद करता लगे`,
+      `किसी कॉलर के कहने पर इंस्टॉल किए गए ऐप में OTP न डालें`,
+      `सिर्फ इसलिए भरोसा न करें कि कॉलर को आपका नाम या बैंक पहले से पता है`,
+      `बार-बार बिना मांगे आने वाले OTP को नज़रअंदाज़ न करें — इसका मतलब है कोई आपके खाते में घुसने की कोशिश कर रहा है`
+    ],
+    caseTitle:`रिफंड जो असल में निकासी था`,
+    caseBody:`एक व्यक्ति को कॉल आया जिसने खुद को "कस्टमर केयर" बताया और कहा कि उसकी एक शिकायत (जो उसने कभी की ही नहीं) को सुलझाने के लिए एक OTP आएगा, उसे बता दें। जैसे ही उसने OTP बताया, ₹40,000 कट गए।`,
+    caseMoral:`किसी भी रिफंड, कैंसिलेशन या शिकायत को सुलझाने के लिए कभी फोन पर OTP बताने की ज़रूरत नहीं होती — OTP सिर्फ आपके खुद किए गए पेमेंट की पुष्टि करता है।`
+  },
+  quiz:[
+    {correct:1,
+     en:{q:`What is an OTP actually used for?`,
+         opts:[`Confirming your identity to customer care on a call`,`Authorizing a specific transaction you make yourself, on your own device`,`Unlocking your phone`,`Receiving money`],
+         explain:`An OTP's only job is to confirm that you, personally, are approving a transaction you initiated.`},
+     hi:{q:`OTP असल में किस काम के लिए होता है?`,
+         opts:[`कॉल पर कस्टमर केयर को अपनी पहचान बताने के लिए`,`आपके खुद शुरू किए गए किसी लेन-देन को, आपके ही डिवाइस पर, अधिकृत करने के लिए`,`फोन अनलॉक करने के लिए`,`पैसे पाने के लिए`],
+         explain:`OTP का काम सिर्फ यह पुष्टि करना है कि आप खुद वह लेन-देन कर रहे हैं जो आपने शुरू किया।`}},
+    {correct:1,
+     en:{q:`A caller claims to be bank staff and asks you to read out an OTP to "reverse a wrong transaction." What should you do?`,
+         opts:[`Read it out since they mentioned your bank correctly`,`Refuse — banks never ask you to read OTPs over a call for any reason`,`Read out only half the digits`,`Ask them to send the OTP again first`],
+         explain:`There is no legitimate bank process that requires you to read an OTP to someone on the phone.`},
+     hi:{q:`कोई कॉलर खुद को बैंक स्टाफ बताकर 'गलत ट्रांज़ैक्शन वापस करने' के लिए OTP बुलवाता है। आपको क्या करना चाहिए?`,
+         opts:[`बता दें, क्योंकि उसने बैंक का नाम सही बताया`,`मना करें — बैंक कभी किसी वजह से फोन पर OTP नहीं मांगता`,`सिर्फ आधे अंक बताएं`,`पहले उसे दोबारा OTP भेजने को कहें`],
+         explain:`ऐसी कोई भी असली बैंक प्रक्रिया नहीं है जिसमें आपको फोन पर OTP बताना पड़े।`}},
+    {correct:1,
+     en:{q:`You receive an OTP for a transaction you never initiated. What does this most likely mean?`,
+         opts:[`It's a normal system error, ignore it`,`Someone may be trying to access your account, and you should contact your bank immediately`,`Your phone needs a software update`,`You should share it to "test" if it works`],
+         explain:`An unexpected OTP usually means someone already has enough of your details to attempt a transaction.`},
+     hi:{q:`आपको ऐसे लेन-देन के लिए OTP आता है जो आपने कभी शुरू ही नहीं किया। इसका सबसे संभावित मतलब क्या है?`,
+         opts:[`यह एक सामान्य सिस्टम गड़बड़ी है, नज़रअंदाज़ करें`,`कोई आपके खाते में घुसने की कोशिश कर रहा है — तुरंत बैंक से संपर्क करें`,`आपके फोन को अपडेट की ज़रूरत है`,`इसे 'टेस्ट' करने के लिए किसी को बता दें`],
+         explain:`बिना मांगे आया OTP आमतौर पर बताता है कि किसी के पास पहले से ही आपकी काफ़ी जानकारी है और वह लेन-देन की कोशिश कर रहा है।`}},
+    {correct:1,
+     en:{q:`Your SIM suddenly stops working with no signal, and you changed nothing. This could be a sign of:`,
+         opts:[`Normal network maintenance you can ignore`,`A possible SIM-swap attempt, and you should contact your mobile operator right away`,`Your phone battery being low`,`Your OTPs being safer than usual`],
+         explain:`A sudden, unexplained loss of signal can indicate someone has taken over your number to intercept OTPs.`},
+     hi:{q:`आपकी सिम अचानक बिना किसी वजह के काम करना बंद कर देती है, कोई नेटवर्क नहीं आता। इसका संभावित मतलब क्या है?`,
+         opts:[`सामान्य नेटवर्क मेंटेनेंस, इसे नज़रअंदाज़ करें`,`संभावित सिम-स्वैप कोशिश — तुरंत अपने मोबाइल ऑपरेटर से संपर्क करें`,`फोन की बैटरी कम है`,`आपके OTP अब और सुरक्षित हैं`],
+         explain:`अचानक और बिना वजह नेटवर्क गायब होना यह संकेत दे सकता है कि किसी ने आपका नंबर हड़प कर OTP रोकने की कोशिश की है।`}},
+    {correct:1,
+     en:{q:`Why is sharing an OTP more dangerous than most other information?`,
+         opts:[`It isn't more dangerous than anything else`,`It's the final step that actually authorizes money to move or an account to be accessed`,`It reveals your date of birth`,`It's only used for entertainment apps`],
+         explain:`Everything before the OTP (name, card digits, even passwords) can often be worked around — the OTP is usually the last lock.`},
+     hi:{q:`OTP शेयर करना बाकी जानकारी शेयर करने से ज़्यादा खतरनाक क्यों है?`,
+         opts:[`यह किसी और चीज़ से ज़्यादा खतरनाक नहीं है`,`यह वह आखिरी कदम है जो असल में पैसे भेजने या खाते तक पहुंच को अधिकृत करता है`,`यह आपकी जन्मतारीख़ बता देता है`,`यह सिर्फ मनोरंजन ऐप के लिए इस्तेमाल होता है`],
+         explain:`OTP से पहले की जानकारी (नाम, कार्ड के कुछ अंक, यहां तक कि पासवर्ड) को अक्सर किसी तरह पार किया जा सकता है — OTP आमतौर पर आखिरी ताला होता है।`}}
+  ]
+},
+{
+  id:"passwords",
+  en:{
+    title:`Passwords & Account Security`,
+    short:`Reuse, strength, and why your email is the master key.`,
+    lede:`A password reused across your email, UPI app, and shopping account means one leak anywhere becomes access everywhere. A few simple habits close most of that risk.`,
+    doList:[
+      `Use a different password for important accounts, especially email — it can reset everything else`,
+      `Make passwords longer rather than clever — a random phrase of unrelated words beats "P@ssw0rd1"`,
+      `Turn on two-factor authentication (2FA) wherever it's offered, especially for email and banking apps`,
+      `Use fingerprint or face lock plus a strong backup PIN for app access where available`,
+      `Store passwords in a password manager app rather than repeating the same one from memory`
+    ],
+    dontList:[
+      `Don't reuse your UPI PIN, ATM PIN or phone lock code as a login password anywhere`,
+      `Don't use easily guessed passwords: name plus birth year, "123456", your mobile number`,
+      `Don't save passwords in an unlocked notes app or on paper kept with your phone`,
+      `Don't share your email password with anyone "helping" you set up an account`,
+      `Don't ignore a "login from new device" notification`
+    ],
+    caseTitle:`One password, two accounts, one leak`,
+    caseBody:`A college student used his date of birth as the password for both his email and a shopping app. When the shopping app suffered a data leak, scammers tried the same password on his email, got in, and used "forgot password" to reset his UPI app login, which was linked to that same email.`,
+    caseMoral:`Your email is the master key to your other accounts. Protect it with a unique, strong password and 2FA.`
+  },
+  hi:{
+    title:`पासवर्ड और अकाउंट की सुरक्षा`,
+    short:`एक ही पासवर्ड बार-बार, मज़बूती, और ईमेल मास्टर-की क्यों है।`,
+    lede:`ईमेल, UPI ऐप और शॉपिंग खाते में एक ही पासवर्ड बार-बार इस्तेमाल करने का मतलब है कि कहीं भी एक लीक होने पर सब जगह पहुंच मिल सकती है। कुछ आसान आदतें इस खतरे को काफ़ी हद तक कम कर देती हैं।`,
+    doList:[
+      `ज़रूरी खातों, खासकर ईमेल, के लिए अलग पासवर्ड रखें — यह बाकी सब कुछ रीसेट कर सकता है`,
+      `पासवर्ड को चालाक बनाने की बजाय लंबा बनाएं — बेतरतीब शब्दों का एक वाक्यांश 'P@ssw0rd1' से बेहतर है`,
+      `जहां भी टू-फैक्टर ऑथेंटिकेशन (2FA) मिले, खासकर ईमेल और बैंकिंग ऐप में, उसे चालू करें`,
+      `जहां उपलब्ध हो, फिंगरप्रिंट या फेस लॉक के साथ एक मज़बूत बैकअप PIN भी रखें`,
+      `याद रखकर बार-बार एक ही पासवर्ड दोहराने की बजाय पासवर्ड मैनेजर ऐप में पासवर्ड रखें`
+    ],
+    dontList:[
+      `अपना UPI PIN, ATM PIN या फोन लॉक कोड कहीं भी लॉगिन पासवर्ड के तौर पर इस्तेमाल न करें`,
+      `आसानी से अंदाज़ा लगाए जा सकने वाले पासवर्ड न रखें: नाम+जन्म-वर्ष, '123456', अपना मोबाइल नंबर`,
+      `पासवर्ड किसी अनलॉक्ड नोट्स ऐप में या फोन के साथ रखे कागज़ पर न लिखें`,
+      `ईमेल पासवर्ड किसी को न बताएं, भले ही वह अकाउंट सेट करने में 'मदद' कर रहा हो`,
+      `'नए डिवाइस से लॉगिन' जैसे नोटिफिकेशन को नज़रअंदाज़ न करें`
+    ],
+    caseTitle:`एक पासवर्ड, दो खाते, एक लीक`,
+    caseBody:`एक कॉलेज छात्र ने अपनी जन्मतारीख़ को अपने ईमेल और एक शॉपिंग ऐप, दोनों का पासवर्ड बना रखा था। जब शॉपिंग ऐप में डेटा लीक हुआ, ठगों ने वही पासवर्ड उसके ईमेल पर आज़माया, घुस गए, और 'forgot password' इस्तेमाल करके उसके उसी ईमेल से जुड़े UPI ऐप का लॉगिन रीसेट कर दिया।`,
+    caseMoral:`आपका ईमेल बाकी खातों की मास्टर-की है। इसे मज़बूत, अलग पासवर्ड और 2FA से सुरक्षित रखें।`
+  },
+  quiz:[
+    {correct:1,
+     en:{q:`Why is reusing the same password across multiple accounts risky?`,
+         opts:[`It isn't risky if the password is long`,`If one account/service leaks your password, scammers can try it on your other accounts too`,`Reused passwords are always more secure`,`It only affects social media accounts`],
+         explain:`A leak anywhere becomes a key everywhere your password is reused.`},
+     hi:{q:`कई खातों में एक ही पासवर्ड बार-बार इस्तेमाल करना खतरनाक क्यों है?`,
+         opts:[`अगर पासवर्ड लंबा हो तो यह खतरनाक नहीं है`,`अगर एक खाते/सेवा से आपका पासवर्ड लीक हो जाए, तो ठग उसे आपके बाकी खातों पर भी आज़मा सकते हैं`,`बार-बार इस्तेमाल किया पासवर्ड हमेशा ज़्यादा सुरक्षित होता है`,`इसका असर सिर्फ सोशल मीडिया खातों पर पड़ता है`],
+         explain:`कहीं भी लीक होने पर, बार-बार इस्तेमाल किया गया पासवर्ड हर जगह की चाबी बन जाता है।`}},
+    {correct:2,
+     en:{q:`Which of these is the strongest password approach?`,
+         opts:[`"123456"`,`Your name plus birth year`,`A random phrase of unrelated words, unique to each important account`,`The same word used for every account, in capital letters`],
+         explain:`Length and unpredictability matter more than cleverness, and uniqueness limits the damage of any single leak.`},
+     hi:{q:`सबसे मज़बूत पासवर्ड कौन सा है?`,
+         opts:[`'123456'`,`आपका नाम + जन्म-वर्ष`,`बेतरतीब, अलग-अलग शब्दों का वाक्यांश, हर ज़रूरी खाते के लिए अलग`,`हर खाते के लिए एक ही शब्द, बड़े अक्षरों में`],
+         explain:`लंबाई और अनुमान न लगाई जा सकने वाली बनावट चालाकी से ज़्यादा मायने रखती है, और अलग-अलग होने से एक लीक का नुकसान सीमित रहता है।`}},
+    {correct:1,
+     en:{q:`Why is your email account especially important to protect with a strong, unique password?`,
+         opts:[`It's not more important than other accounts`,`Email is often used to reset passwords for your other accounts, so it acts as a master key`,`Email accounts can't be hacked`,`Only businesses need to protect email`],
+         explain:`Whoever controls your email can often reset and take over your other linked accounts.`},
+     hi:{q:`आपका ईमेल खाता खासकर सुरक्षित रखना ज़रूरी क्यों है?`,
+         opts:[`यह बाकी खातों से ज़्यादा ज़रूरी नहीं है`,`इसका इस्तेमाल अक्सर बाकी खातों का पासवर्ड रीसेट करने के लिए होता है, यानी यह एक मास्टर-की जैसा है`,`ईमेल खाते हैक नहीं हो सकते`,`सिर्फ कंपनियों को ईमेल सुरक्षित रखने की ज़रूरत है`],
+         explain:`जिसके पास आपके ईमेल का एक्सेस है, वह अक्सर आपके बाकी जुड़े खातों को भी रीसेट और हड़प सकता है।`}},
+    {correct:1,
+     en:{q:`You get a notification: "New login to your account from an unrecognized device." What should you do?`,
+         opts:[`Ignore it, notifications are just routine`,`Check it immediately — if it wasn't you, change your password and log out other sessions`,`Turn off notifications so it stops appearing`,`Wait a week to see if it happens again`],
+         explain:`This alert exists specifically to catch unauthorized access early — acting on it quickly limits the damage.`},
+     hi:{q:`आपको नोटिफिकेशन मिलता है: "नए, अनजान डिवाइस से लॉगिन।" आपको क्या करना चाहिए?`,
+         opts:[`नज़रअंदाज़ करें, नोटिफिकेशन सामान्य बात है`,`तुरंत चेक करें — अगर यह आप नहीं थे, तो पासवर्ड बदलें और बाकी सेशन लॉग-आउट करें`,`नोटिफिकेशन बंद कर दें ताकि यह दोबारा न आए`,`एक हफ़्ता इंतज़ार करें कि दोबारा हो या नहीं`],
+         explain:`यह अलर्ट खासतौर पर अनाधिकृत पहुंच को जल्दी पकड़ने के लिए होता है — जल्दी कार्रवाई नुकसान सीमित करती है।`}},
+    {correct:1,
+     en:{q:`What does two-factor authentication (2FA) add to your account security?`,
+         opts:[`Nothing, it just slows down login`,`A second proof of identity (like a code or fingerprint) beyond just your password`,`A way to recover a forgotten password without contacting support`,`A discount on subscription apps`],
+         explain:`2FA means a stolen password alone usually isn't enough to get into your account.`},
+     hi:{q:`टू-फैक्टर ऑथेंटिकेशन (2FA) आपकी अकाउंट सुरक्षा में क्या जोड़ता है?`,
+         opts:[`कुछ नहीं, यह सिर्फ लॉगिन धीमा करता है`,`पासवर्ड के अलावा पहचान का एक और सबूत, जैसे कोड या फिंगरप्रिंट`,`सपोर्ट से संपर्क किए बिना भूले हुए पासवर्ड को वापस पाने का तरीका`,`सब्सक्रिप्शन ऐप पर छूट`],
+         explain:`2FA का मतलब है कि सिर्फ चुराया हुआ पासवर्ड आपके खाते में घुसने के लिए काफ़ी नहीं होता।`}}
+  ]
+},
+{
+  id:"calls",
+  en:{
+    title:`Scam Calls, Remote Access & Social Engineering`,
+    short:`Fake support calls, screen-sharing apps and urgent stories.`,
+    lede:`Not every scam needs a fake link — many succeed with just a phone call, a friendly voice, and a request to "help fix" something on your screen. Knowing the common scripts helps you recognize one mid-call.`,
+    doList:[
+      `Hang up and call back using the number printed on your bank card, bill, or the company's official website`,
+      `Ask a suspicious caller to send an official email or written notice instead of continuing the call`,
+      `Verify a "courier held at customs" call independently on the courier's official site using the tracking number given`,
+      `Talk to a family member before acting on any call involving money, especially if you feel pressured`,
+      `Report scam calls or numbers via your telecom operator or the Chakshu portal (sancharsaathi.gov.in)`
+    ],
+    dontList:[
+      `Don't install a remote-access app (AnyDesk, TeamViewer, QuickSupport) because a caller asked you to`,
+      `Don't stay pressured by a call that threatens you'll "lose your money or account" if you don't act immediately`,
+      `Don't send money to "unlock" a bigger prize or lottery you never entered`,
+      `Don't panic and pay if someone claims a family member is in trouble — verify with that relative directly first`,
+      `Don't assume a caller is genuine just because they know your name, address, or partial account number`
+    ],
+    caseTitle:`The "engineer" who could see his screen`,
+    caseBody:`An elderly man got a call from someone claiming his bank account had a technical issue, who asked him to install AnyDesk so their "engineer" could fix it remotely. Once installed, the caller could see and control his screen, opened his UPI app, and transferred out his savings while keeping him on the line with reassuring talk.`,
+    caseMoral:`No genuine bank support ever asks a customer to install a screen-sharing app on their personal phone.`
+  },
+  hi:{
+    title:`स्कैम कॉल, रिमोट एक्सेस और सोशल इंजीनियरिंग`,
+    short:`फ़र्ज़ी सपोर्ट कॉल, स्क्रीन-शेयरिंग ऐप और जल्दबाज़ी वाली कहानियां।`,
+    lede:`हर स्कैम के लिए नकली लिंक ज़रूरी नहीं है — कई स्कैम सिर्फ एक फोन कॉल, एक दोस्ताना आवाज़, और स्क्रीन पर 'मदद' करने के बहाने से हो जाते हैं। आम स्क्रिप्ट पहचानना आपको कॉल के बीच में ही सतर्क कर देता है।`,
+    doList:[
+      `बैंक/कंपनी होने का दावा करने वाले कॉलर के साथ कॉल काटकर कार्ड, बिल या आधिकारिक वेबसाइट पर छपे नंबर पर खुद कॉल करें`,
+      `संदिग्ध कॉलर से कॉल जारी रखने की बजाय आधिकारिक ईमेल या लिखित सूचना मांगें`,
+      `'कूरियर कस्टम्स में रुका है' वाली कॉल को दिए गए ट्रैकिंग नंबर से कूरियर की असली वेबसाइट पर खुद वेरिफाई करें`,
+      `पैसों से जुड़ी किसी भी कॉल पर कार्रवाई से पहले, खासकर दबाव महसूस होने पर, परिवार के किसी सदस्य से बात करें`,
+      `स्कैम कॉल या नंबर की शिकायत अपने टेलीकॉम ऑपरेटर या Chakshu पोर्टल (sancharsaathi.gov.in) पर करें`
+    ],
+    dontList:[
+      `किसी कॉलर के कहने पर रिमोट-एक्सेस ऐप (AnyDesk, TeamViewer, QuickSupport) इंस्टॉल न करें`,
+      `'अभी कार्रवाई नहीं की तो पैसे/खाता चला जाएगा' जैसी धमकी वाली कॉल के दबाव में न आएं`,
+      `जिस लॉटरी में कभी भाग ही नहीं लिया, उसे 'अनलॉक' करने के लिए पैसे न भेजें`,
+      `कोई कॉलर कहे कि परिवार का सदस्य मुसीबत में है, तो घबराकर पैसे न भेजें — पहले सीधे उस रिश्तेदार से बात करके पुष्टि करें`,
+      `सिर्फ इसलिए भरोसा न करें कि कॉलर को आपका नाम, पता या खाते के कुछ अंक पता हैं`
+    ],
+    caseTitle:`'इंजीनियर' जो उसकी स्क्रीन देख सकता था`,
+    caseBody:`एक बुज़ुर्ग व्यक्ति को कॉल आया कि उसके बैंक खाते में तकनीकी समस्या है, और उसे कहा गया कि 'इंजीनियर' से ठीक करवाने के लिए AnyDesk इंस्टॉल करे। इंस्टॉल होते ही कॉलर उसकी स्क्रीन देख और कंट्रोल कर सकता था, उसका UPI ऐप खोला, और भरोसा दिलाते हुए बातें करते-करते उसकी पूरी बचत निकाल ली।`,
+    caseMoral:`कोई भी असली बैंक सपोर्ट ग्राहक से कभी उसके निजी फोन में स्क्रीन-शेयरिंग ऐप इंस्टॉल करने को नहीं कहता।`
+  },
+  quiz:[
+    {correct:1,
+     en:{q:`A caller claims to be bank tech support and asks you to install a remote-access app to "fix an issue." What should you do?`,
+         opts:[`Install it, it will help resolve the issue faster`,`Refuse and hang up — banks never ask customers to install remote-access apps`,`Install it but watch the screen carefully`,`Ask a family member to install it instead`],
+         explain:`Remote-access apps hand over full control of your screen — exactly what this scam script is built to obtain.`},
+     hi:{q:`एक कॉलर खुद को बैंक टेक सपोर्ट बताकर 'समस्या ठीक करने' के लिए रिमोट-एक्सेस ऐप इंस्टॉल करने को कहता है। आपको क्या करना चाहिए?`,
+         opts:[`इंस्टॉल करें, इससे समस्या जल्दी ठीक होगी`,`मना करें और कॉल काट दें — बैंक कभी ग्राहकों से रिमोट-एक्सेस ऐप इंस्टॉल करने को नहीं कहता`,`इंस्टॉल करें पर स्क्रीन ध्यान से देखते रहें`,`किसी परिवार के सदस्य से इंस्टॉल करवाएं`],
+         explain:`रिमोट-एक्सेस ऐप आपकी स्क्रीन पर पूरा कंट्रोल दे देता है — यही इस स्कैम स्क्रिप्ट का असली मकसद होता है।`}},
+    {correct:1,
+     en:{q:`What's the safest way to check if a call claiming to be from your bank is genuine?`,
+         opts:[`Trust it if they know your name and account number`,`Hang up and call the number printed on your bank card or passbook yourself`,`Ask them to call back later`,`Give minimal information "just in case"`],
+         explain:`Calling a number you already trust — not one the caller gives you — is the only reliable way to verify.`},
+     hi:{q:`बैंक का होने का दावा करने वाली कॉल असली है या नहीं, यह जांचने का सबसे सुरक्षित तरीका क्या है?`,
+         opts:[`अगर उसे आपका नाम और खाता नंबर पता है तो भरोसा करें`,`कॉल काटकर कार्ड या पासबुक पर छपे नंबर पर खुद कॉल करें`,`उसे बाद में कॉल करने को कहें`,`'बस थोड़ी सी' जानकारी दे दें`],
+         explain:`जो नंबर आप पहले से भरोसा करते हैं, वहां खुद कॉल करना ही वेरिफाई करने का एकमात्र भरोसेमंद तरीका है।`}},
+    {correct:1,
+     en:{q:`Someone calls saying a relative has been arrested/in an accident and needs money transferred urgently. What should you do first?`,
+         opts:[`Transfer the money immediately since time matters`,`Stay calm and independently call that relative or another family member to verify before sending anything`,`Ask the caller for their bank details only`,`Agree but ask for a receipt`],
+         explain:`This is a classic pressure scam. A two-minute call to verify costs nothing; sending money to a stranger cannot be undone.`},
+     hi:{q:`कोई कॉल करके कहता है कि परिवार का कोई सदस्य गिरफ़्तार हो गया है या एक्सीडेंट हुआ है और तुरंत पैसे चाहिए। पहले क्या करना चाहिए?`,
+         opts:[`समय की कमी है इसलिए तुरंत पैसे भेज दें`,`शांत रहें और सीधे उस रिश्तेदार या परिवार के किसी और सदस्य को कॉल करके पुष्टि करें`,`कॉलर से सिर्फ बैंक डिटेल्स मांगें`,`पैसे भेज दें पर रसीद मांगें`],
+         explain:`यह एक जाना-पहचाना दबाव वाला स्कैम है। पुष्टि करने में दो मिनट लगते हैं; किसी अनजान को भेजे पैसे वापस नहीं आते।`}},
+    {correct:1,
+     en:{q:`You're told you've won a lottery you never entered, but must pay a "release fee" to claim it. This is:`,
+         opts:[`A normal and legal process`,`A classic scam pattern — genuine prizes don't require upfront payment to release`,`Only true for international lotteries`,`Safe if the caller sounds professional`],
+         explain:`Any prize that asks you to pay first, to receive money, is designed to take money from you, not give it.`},
+     hi:{q:`आपको बताया जाता है कि आपने ऐसी लॉटरी जीती है जिसमें आपने कभी भाग ही नहीं लिया, पर पाने के लिए 'रिलीज़ फ़ीस' देनी होगी। यह क्या है?`,
+         opts:[`एक सामान्य और कानूनी प्रक्रिया`,`एक जाना-पहचाना स्कैम पैटर्न — असली इनाम पाने के लिए पहले पैसे नहीं मांगे जाते`,`सिर्फ विदेशी लॉटरी के लिए सच है`,`अगर कॉलर प्रोफेशनल लगे तो सुरक्षित है`],
+         explain:`जो भी इनाम पहले पैसे मांगे, वह असल में आपसे पैसे लेने के लिए बनाया गया है, न कि आपको देने के लिए।`}},
+    {correct:1,
+     en:{q:`Where can you report a suspected scam call or SMS in India?`,
+         opts:[`There is no way to report these`,`Through your telecom operator or the government's Chakshu portal (sancharsaathi.gov.in)`,`Only by visiting a police station in person`,`By replying "STOP" to the scam SMS`],
+         explain:`Reporting through official channels helps flag the number and can protect others from the same scam.`},
+     hi:{q:`भारत में संदिग्ध स्कैम कॉल या SMS की शिकायत कहां की जा सकती है?`,
+         opts:[`इसकी शिकायत करने का कोई तरीका नहीं है`,`अपने टेलीकॉम ऑपरेटर या सरकार के Chakshu पोर्टल (sancharsaathi.gov.in) पर`,`सिर्फ खुद पुलिस स्टेशन जाकर`,`स्कैम SMS पर 'STOP' लिखकर जवाब देकर`],
+         explain:`आधिकारिक माध्यम से शिकायत करने से उस नंबर को फ़्लैग करने और दूसरों को उसी स्कैम से बचाने में मदद मिलती है।`}}
+  ]
+}
+];
+
+const SCAM_ITEMS = [
+  {type:"sms", answer:"scam",
+   en:{text:`Dear Customer, your SBI account will be BLOCKED in 2 hours. Update your KYC immediately: http://bit.ly/sbi-kyc-update`,
+       explain:`An urgent deadline, a shortened link, and a demand to "update KYC" through SMS are classic phishing signs. Banks don't block accounts via a 2-hour SMS threat.`},
+   hi:{text:`प्रिय ग्राहक, आपका SBI खाता 2 घंटे में ब्लॉक हो जाएगा। तुरंत KYC अपडेट करें: http://bit.ly/sbi-kyc-update`,
+       explain:`तुरंत की डेडलाइन, shortened लिंक, और SMS के ज़रिए 'KYC अपडेट' करने की मांग — ये सब फ़िशिंग के पक्के संकेत हैं। बैंक 2 घंटे की SMS धमकी देकर खाता ब्लॉक नहीं करते।`}},
+  {type:"sms", answer:"safe",
+   en:{text:`Your OTP for a transaction of Rs.500 at Big Bazaar is 482910. Valid for 10 minutes. Do not share this OTP with anyone. -HDFC Bank`,
+       explain:`This is a standard OTP alert for a transaction you made — it states the amount and merchant, and reminds you not to share it. It doesn't ask you to click anything or call anyone.`},
+   hi:{text:`Big Bazaar पर Rs.500 के लेन-देन के लिए आपका OTP 482910 है। यह 10 मिनट के लिए मान्य है। इस OTP को किसी के साथ साझा न करें। -HDFC Bank`,
+       explain:`यह एक सामान्य OTP अलर्ट है, जो आपके किए गए लेन-देन के लिए है — इसमें रकम और दुकान का नाम है, और यह आपको इसे साझा न करने की याद दिलाता है। यह आपसे कहीं क्लिक करने या किसी को कॉल करने के लिए नहीं कहता।`}},
+  {type:"email", answer:"scam",
+   en:{text:`Subject: You've WON!\n\nCongratulations! You have won Rs 25,00,000 in the KBC Lucky Draw. To claim your prize, reply with your bank account details and pay a processing fee of Rs 5,000.`,
+       explain:`A prize you never entered for, combined with a demand to pay a fee or share bank details to "claim" it, is one of the oldest scam formats there is.`},
+   hi:{text:`विषय: आप जीत गए हैं!\n\nबधाई हो! आपने KBC लकी ड्रॉ में Rs 25,00,000 जीते हैं। इनाम पाने के लिए अपनी बैंक डिटेल्स भेजें और Rs 5,000 प्रोसेसिंग फ़ीस जमा करें।`,
+       explain:`ऐसा इनाम जिसके लिए आपने कभी भाग ही नहीं लिया, और उसे 'पाने' के लिए फ़ीस या बैंक डिटेल्स मांगना — यह सबसे पुराने स्कैम में से एक है।`}},
+  {type:"call", answer:"scam",
+   en:{text:`Caller: "Hello, I'm calling from your bank's fraud prevention team. We've noticed a suspicious transaction. To block it, please tell me the OTP you just received."`,
+       explain:`No bank department ever needs you to read an OTP aloud over a call. This exact script is used to authorize a fraudulent payment while you think you're stopping one.`},
+   hi:{text:`कॉलर: "नमस्ते, मैं आपके बैंक की फ्रॉड प्रिवेंशन टीम से बोल रहा हूं। हमें एक संदिग्ध लेन-देन दिखा है। इसे रोकने के लिए, कृपया अभी आया OTP मुझे बताइए।"`,
+       explain:`किसी भी बैंक विभाग को कभी आपसे फोन पर OTP बुलवाने की ज़रूरत नहीं पड़ती। यही स्क्रिप्ट इस्तेमाल करके ठग आपसे OTP लेकर फ्रॉड पेमेंट कर देते हैं, जबकि आपको लगता है कि आप उसे रोक रहे हैं।`}},
+  {type:"sms", answer:"safe",
+   en:{text:`Your Amazon order #402-1234567 has been shipped and will arrive by Sept 15. Track your order: amazon.in/orders`,
+       explain:`This uses the real Amazon domain, gives a specific order number, and doesn't ask for any payment, PIN or personal detail.`},
+   hi:{text:`आपका Amazon ऑर्डर #402-1234567 भेज दिया गया है और 15 सितंबर तक पहुंचेगा। ऑर्डर ट्रैक करें: amazon.in/orders`,
+       explain:`इसमें Amazon की असली वेबसाइट का नाम है, एक साफ़ ऑर्डर नंबर दिया गया है, और यह किसी पेमेंट, PIN या निजी जानकारी की मांग नहीं करता।`}},
+  {type:"sms", answer:"scam",
+   en:{text:`Rs 15,000 has been sent to you via UPI collect request from 'Refund Dept'. Enter your UPI PIN to receive the amount.`,
+       explain:`Receiving money never requires a PIN. Any message that asks you to enter your UPI PIN to "receive" funds is trying to make you pay, not get paid.`},
+   hi:{text:`'Refund Dept' की तरफ़ से आपको UPI कलेक्ट रिक्वेस्ट में Rs 15,000 भेजे गए हैं। रकम पाने के लिए अपना UPI PIN डालें।`,
+       explain:`पैसे पाने के लिए कभी PIN की ज़रूरत नहीं होती। जो भी मैसेज 'पैसे पाने' के लिए UPI PIN मांगे, वह असल में आपसे पैसे निकलवाने की कोशिश कर रहा है।`}},
+  {type:"call", answer:"scam",
+   en:{text:`Caller: "Sir, I'm calling from the Income Tax Department. You have a pending refund of Rs 12,340. Please share your Aadhaar number and the OTP you'll receive to process it today."`,
+       explain:`Genuine tax refunds are processed through your linked bank account without needing you to read out an OTP on a call. This is a common impersonation script.`},
+   hi:{text:`कॉलर: "सर, मैं इनकम टैक्स डिपार्टमेंट से बोल रहा हूं। आपका Rs 12,340 का रिफंड बकाया है। इसे आज प्रोसेस करने के लिए कृपया अपना आधार नंबर और आने वाला OTP बताइए।"`,
+       explain:`असली टैक्स रिफंड आपके लिंक्ड बैंक खाते में अपने आप आ जाता है, इसके लिए आपको फोन पर OTP बताने की ज़रूरत नहीं होती। यह एक आम फ़र्ज़ी कॉल स्क्रिप्ट है।`}},
+  {type:"email", answer:"safe",
+   en:{text:`Subject: Your e-Statement\n\nYour monthly e-statement for account ending 4521 is attached. For any queries, visit your nearest branch or call the number printed on your card.`,
+       explain:`This is a routine, low-pressure notification that doesn't ask you to click a link, share an OTP, or act urgently — it just tells you where to go if you have questions.`},
+   hi:{text:`विषय: आपका ई-स्टेटमेंट\n\nखाता संख्या ...4521 का आपका मासिक ई-स्टेटमेंट अटैच है। किसी भी सवाल के लिए नज़दीकी शाखा में जाएं या अपने कार्ड पर छपे नंबर पर कॉल करें।`,
+       explain:`यह एक सामान्य, बिना किसी दबाव वाला मैसेज है, जो आपसे कहीं क्लिक करने, OTP शेयर करने या जल्दी करने के लिए नहीं कहता — यह बस बताता है कि सवाल होने पर कहां जाएं।`}},
+  {type:"sms", answer:"scam",
+   en:{text:`Your parcel is on hold at customs due to unpaid duty of Rs 350. Pay now to release it: http://parcel-duty-pay.xyz`,
+       explain:`An unfamiliar, non-official-looking web address combined with a small "urgent" payment demand is a well-known courier/parcel scam pattern.`},
+   hi:{text:`आपका पार्सल कस्टम्स में Rs 350 की बकाया ड्यूटी के कारण रोका गया है। इसे छुड़ाने के लिए अभी भुगतान करें: http://parcel-duty-pay.xyz`,
+       explain:`एक अनजान, गैर-सरकारी जैसी दिखने वाली वेबसाइट और थोड़ी सी 'जल्दी वाली' पेमेंट की मांग — यह एक जाना-पहचाना कूरियर/पार्सल स्कैम है।`}},
+  {type:"call", answer:"scam",
+   en:{text:`Caller: "Beta, this is your uncle. I've had an accident, I need Rs 20,000 right now — please transfer it to this number, I'll explain later."`,
+       explain:`Emotional urgency plus a request to send money to an unfamiliar number, without letting you verify, is a classic "relative in trouble" scam. Always call the relative back directly first.`},
+   hi:{text:`कॉलर: "बेटा, मैं तुम्हारा चाचा बोल रहा हूं। मेरा एक्सीडेंट हो गया है, मुझे अभी Rs 20,000 चाहिए — इस नंबर पर भेज दो, बाद में बताता हूं।"`,
+       explain:`भावनात्मक जल्दबाज़ी और बिना पुष्टि किए किसी अनजान नंबर पर पैसे भेजने की मांग — यह एक जाना-पहचाना 'रिश्तेदार मुसीबत में है' वाला स्कैम है। हमेशा पहले उस रिश्तेदार को खुद कॉल करके पुष्टि करें।`}}
+];
+
+const EMERGENCY_STEPS = [
+  {en:`Act immediately — the faster you respond, the better the chance of stopping or reversing the transaction.`,
+   hi:`तुरंत कार्रवाई करें — जितनी जल्दी आप प्रतिक्रिया देंगे, लेन-देन को रोकने या वापस पाने की संभावना उतनी ही ज़्यादा होगी।`},
+  {en:`Call your bank's helpline right away (the number on your card or passbook) and ask them to block your card/UPI and freeze suspicious transactions.`,
+   hi:`अपने बैंक की हेल्पलाइन पर तुरंत कॉल करें (कार्ड या पासबुक पर छपा नंबर) और कार्ड/UPI ब्लॉक करने तथा संदिग्ध लेन-देन रोकने के लिए कहें।`},
+  {en:`Call the National Cyber Crime Helpline — 1930 — for cyber and online financial fraud, available 24×7, or report online at cybercrime.gov.in.`,
+   hi:`नेशनल साइबर क्राइम हेल्पलाइन — 1930 — पर कॉल करें, जो साइबर और ऑनलाइन फाइनेंशियल फ्रॉड के लिए 24×7 उपलब्ध है, या cybercrime.gov.in पर ऑनलाइन शिकायत दर्ज करें।`},
+  {en:`From a safe device, change the passwords and PINs for your banking, UPI and email accounts.`,
+   hi:`किसी सुरक्षित डिवाइस से अपने बैंकिंग, UPI और ईमेल खातों के पासवर्ड और PIN बदल दें।`},
+  {en:`Write down what happened: the transaction ID, date, time, amount, and any number or app the scammer used — you'll need these details for your complaint.`,
+   hi:`जो हुआ उसे लिख लें: ट्रांज़ैक्शन ID, तारीख़, समय, रकम, और ठग द्वारा इस्तेमाल किया गया नंबर या ऐप — शिकायत के लिए इन सभी की ज़रूरत पड़ेगी।`},
+  {en:`If the money isn't recovered, file a complaint at your nearest police station or cyber cell using the reference number from 1930 or cybercrime.gov.in.`,
+   hi:`अगर पैसा वापस नहीं मिलता, तो 1930 या cybercrime.gov.in से मिले रेफरेंस नंबर के साथ अपने नज़दीकी पुलिस स्टेशन या साइबर सेल में शिकायत दर्ज करें।`},
+  {en:`Keep an eye on your accounts for further suspicious activity over the next few weeks, and turn on transaction alerts if they aren't already on.`,
+   hi:`अगले कुछ हफ़्तों तक अपने खाते पर नज़र रखें, और अगर ट्रांज़ैक्शन अलर्ट चालू नहीं हैं तो उन्हें चालू कर लें।`}
+];
+
+const CHECKLIST_ITEMS = [
+  {en:{title:`Strong screen lock`, desc:`Your phone uses a PIN, pattern or fingerprint lock — never left open.`},
+   hi:{title:`मज़बूत स्क्रीन लॉक`, desc:`आपके फोन में PIN, पैटर्न या फिंगरप्रिंट लॉक लगा है — फोन खुला नहीं छोड़ा जाता।`}},
+  {en:{title:`Safe app permissions`, desc:`Apps on your phone only have the permissions they truly need.`},
+   hi:{title:`सुरक्षित ऐप परमिशन`, desc:`आपके फोन के ऐप के पास सिर्फ वही परमिशन हैं जिनकी उन्हें सच में ज़रूरत है।`}},
+  {en:{title:`UPI PIN safety`, desc:`You never enter your UPI PIN to "receive" money, and never share it with anyone.`},
+   hi:{title:`UPI PIN की सुरक्षा`, desc:`आप कभी 'पैसे पाने' के लिए UPI PIN नहीं डालते, और इसे किसी के साथ साझा नहीं करते।`}},
+  {en:{title:`OTP safety`, desc:`You never share an OTP over a call or with anyone claiming to be bank/customer-care staff.`},
+   hi:{title:`OTP की सुरक्षा`, desc:`आप कभी फोन पर या बैंक/कस्टमर-केयर बताने वाले किसी व्यक्ति के साथ OTP साझा नहीं करते।`}},
+  {en:{title:`Strong passwords`, desc:`Your important accounts, especially email, use long, unique passwords — not reused ones.`},
+   hi:{title:`मज़बूत पासवर्ड`, desc:`आपके ज़रूरी खातों (खासकर ईमेल) में लंबे, अलग-अलग पासवर्ड इस्तेमाल होते हैं — बार-बार एक ही पासवर्ड नहीं।`}},
+  {en:{title:`Two-factor authentication`, desc:`2FA is turned on for your email and banking apps wherever it's offered.`},
+   hi:{title:`टू-फैक्टर ऑथेंटिकेशन (2FA)`, desc:`जहां भी उपलब्ध है, वहां आपके ईमेल और बैंकिंग ऐप में 2FA चालू है।`}},
+  {en:{title:`Checking links before opening`, desc:`You check where a link really goes before tapping it, especially in unexpected messages.`},
+   hi:{title:`लिंक खोलने से पहले जांच`, desc:`आप किसी लिंक पर टैप करने से पहले जांचते हैं कि वह असल में कहां जाता है, खासकर अनजान मैसेज में आए लिंक की।`}}
+];
+
+const UI = {
+  en:{
+    tagline:`Safe digital beginnings — plain-language lessons on smartphones, UPI and government e-services, and the habits that keep them safe.`,
+    toggleTarget:`हिंदी`,
+    navHome:`Contents`,
+    navSimulator:`Scam Simulator`,
+    navEmergency:`Emergency Help`,
+    navChecklist:`Safety Checklist`,
+    navLessonsDivider:`Lessons`,
+    heroTitle:`Seven short lessons. One safer digital life.`,
+    heroBody:`Each topic below takes about five minutes: a plain-language lesson, a real-world example, and a short self-check quiz so you know whether it landed.`,
+    statLessons:`Lessons`,
+    statQuestions:`Self-check questions`,
+    statScamExamples:`Scam simulator examples`,
+    toolsHeading:`Tools`,
+    lessonsHeading:`Lessons`,
+    simCardTitle:`Scam Simulator`,
+    simCardDesc:`Real SMS, emails and calls. Decide: scam or safe?`,
+    emergencyCardTitle:`Emergency Help`,
+    emergencyCardDesc:`What to do the moment you realise you've been scammed.`,
+    checklistCardTitle:`Safety Checklist`,
+    checklistCardDesc:`A quick check of your own digital safety habits.`,
+    entryLabel:(n,total)=>`Entry ${n} of ${total}`,
+    doLabel:`Do`,
+    dontLabel:`Don't`,
+    caseFileLabel:`CASE FILE`,
+    selfCheckHeading:`Self-check`,
+    selfCheckSub:(n)=>`Answer all ${n} questions, then check your answers.`,
+    checkBtn:`Check my answers`,
+    retryBtn:`Try again`,
+    pleaseAnswerAll:`Please answer every question before checking.`,
+    correctPrefix:`Correct. `,
+    wrongPrefix:`Not quite. `,
+    scoreLabel:(score,total)=>`You got ${score} out of ${total} correct.`,
+    simHeading:`Scam Simulator`,
+    simSub:`Below are messages and calls similar to what people actually receive. Read each one and decide whether it's a scam or safe — then check the explanation.`,
+    simScamBtn:`Scam`,
+    simSafeBtn:`Safe`,
+    simCorrectLabel:`That's right.`,
+    simWrongLabel:`Not quite.`,
+    simTypeLabels:{sms:`SMS`, email:`Email`, call:`Phone Call`},
+    simResetBtn:`Reset all`,
+    emergencyHeading:`What to Do If You Get Scammed`,
+    emergencySub:`Follow these steps immediately, in order.`,
+    helplineTitle:`Cyber Crime Helpline — 1930`,
+    helplineSub:`For cyber crime and online financial fraud. Available 24×7. You can also report online at cybercrime.gov.in`,
+    checklistHeading:`Digital Safety Checklist`,
+    checklistSub:`Quickly check off the safe habits you already have in place.`,
+    checklistCounter:(c,t)=>`${c} of ${t} checked`,
+    footer:`Built as a self-check learning tool. It does not collect, store, or send any of your answers anywhere — everything happens on this page in your browser.`
+  },
+  hi:{
+    tagline:`सुरक्षित डिजिटल शुरुआत — स्मार्टफोन, UPI और सरकारी ई-सेवाओं पर आसान भाषा में सबक, साथ ही उन्हें सुरक्षित तरीके से इस्तेमाल करने की आदतें।`,
+    toggleTarget:`English`,
+    navHome:`विषय-सूची`,
+    navSimulator:`स्कैम सिम्युलेटर`,
+    navEmergency:`आपातकालीन मदद`,
+    navChecklist:`सुरक्षा चेकलिस्ट`,
+    navLessonsDivider:`सबक`,
+    heroTitle:`सात छोटे सबक। एक ज़्यादा सुरक्षित डिजिटल ज़िंदगी।`,
+    heroBody:`नीचे दिया हर विषय करीब पांच मिनट का है: आसान भाषा में एक सबक, एक असली उदाहरण, और खुद जांचने के लिए एक छोटा क्विज़।`,
+    statLessons:`सबक`,
+    statQuestions:`सेल्फ-चेक सवाल`,
+    statScamExamples:`स्कैम सिम्युलेटर उदाहरण`,
+    toolsHeading:`टूल्स`,
+    lessonsHeading:`सबक`,
+    simCardTitle:`स्कैम सिम्युलेटर`,
+    simCardDesc:`असली जैसे SMS, ईमेल और कॉल। तय करें: स्कैम या सुरक्षित?`,
+    emergencyCardTitle:`आपातकालीन मदद`,
+    emergencyCardDesc:`स्कैम होने का पता चलते ही क्या करना चाहिए।`,
+    checklistCardTitle:`सुरक्षा चेकलिस्ट`,
+    checklistCardDesc:`अपनी डिजिटल सुरक्षा आदतों की एक झटपट जांच।`,
+    entryLabel:(n,total)=>`विषय ${n}, कुल ${total} में से`,
+    doLabel:`करें`,
+    dontLabel:`न करें`,
+    caseFileLabel:`केस फ़ाइल`,
+    selfCheckHeading:`खुद जांचें`,
+    selfCheckSub:(n)=>`सभी ${n} सवालों के जवाब दें, फिर अपने जवाब जांचें।`,
+    checkBtn:`मेरे जवाब जांचें`,
+    retryBtn:`फिर से कोशिश करें`,
+    pleaseAnswerAll:`जांचने से पहले कृपया हर सवाल का जवाब दें।`,
+    correctPrefix:`सही। `,
+    wrongPrefix:`बिल्कुल सही नहीं। `,
+    scoreLabel:(score,total)=>`आपने ${total} में से ${score} सही जवाब दिए।`,
+    simHeading:`स्कैम सिम्युलेटर`,
+    simSub:`नीचे दिए गए मैसेज और कॉल वैसे ही हैं जैसे असल में लोगों को मिलते हैं। हर एक को पढ़ें और तय करें कि यह स्कैम है या सुरक्षित — फिर जवाब की वजह पढ़ें।`,
+    simScamBtn:`स्कैम`,
+    simSafeBtn:`सुरक्षित`,
+    simCorrectLabel:`बिल्कुल सही।`,
+    simWrongLabel:`बिल्कुल सही नहीं।`,
+    simTypeLabels:{sms:`SMS`, email:`ईमेल`, call:`फ़ोन कॉल`},
+    simResetBtn:`सब रीसेट करें`,
+    emergencyHeading:`अगर आपके साथ स्कैम हो जाए तो क्या करें`,
+    emergencySub:`इन चरणों को तुरंत, इसी क्रम में अपनाएं।`,
+    helplineTitle:`साइबर क्राइम हेल्पलाइन — 1930`,
+    helplineSub:`साइबर और ऑनलाइन फाइनेंशियल फ्रॉड के लिए। 24×7 उपलब्ध। cybercrime.gov.in पर भी ऑनलाइन शिकायत करें।`,
+    checklistHeading:`डिजिटल सुरक्षा चेकलिस्ट`,
+    checklistSub:`जल्दी से जांचें कि आपने कौन-सी सुरक्षित आदतें पहले से अपनाई हुई हैं।`,
+    checklistCounter:(c,t)=>`${t} में से ${c} चेक किए गए`,
+    footer:`यह एक सेल्फ-चेक लर्निंग टूल है। यह आपके किसी भी जवाब को कहीं इकट्ठा, सेव या भेजता नहीं है — सब कुछ आपके ब्राउज़र में, इसी पेज पर होता है।`
+  }
+};
+
+/* ============ STATE ============ */
+let LANG = "en";
+let currentView = "home";
+const quizState = {};
+TOPICS.forEach(t=>quizState[t.id]={submitted:false, score:0});
+const simState = SCAM_ITEMS.map(()=>({answered:false, chosen:null}));
+const checklistState = CHECKLIST_ITEMS.map(()=>false);
+
+const navEl = document.getElementById("nav");
+const mainEl = document.getElementById("main");
+const taglineEl = document.getElementById("tagline");
+const footerEl = document.getElementById("site-footer");
+const langBtn = document.getElementById("lang-toggle-btn");
+
+function t(){ return UI[LANG]; }
+
+function setLangFonts(){
+  const root = document.documentElement.style;
+  if(LANG === "hi"){
+    root.setProperty("--sans", `"Noto Sans Devanagari","Nirmala UI","IBM Plex Sans",sans-serif`);
+    root.setProperty("--serif", `"Noto Serif Devanagari","Nirmala UI","Source Serif 4",serif`);
+  } else {
+    root.setProperty("--sans", `"IBM Plex Sans","Noto Sans",-apple-system,Segoe UI,Roboto,sans-serif`);
+    root.setProperty("--serif", `"Source Serif 4",Georgia,"Times New Roman",serif`);
+  }
+  document.documentElement.lang = LANG;
+}
+
+langBtn.onclick = ()=>{
+  LANG = (LANG === "en") ? "hi" : "en";
+  setLangFonts();
+  render();
+};
+
+/* ============ NAV ============ */
+function buildNav(){
+  navEl.innerHTML = "";
+  const items = [
+    {id:"home", label:t().navHome},
+    {id:"simulator", label:t().navSimulator},
+    {id:"emergency", label:t().navEmergency},
+    {id:"checklist", label:t().navChecklist}
+  ];
+  items.forEach(it=>{
+    const b = document.createElement("button");
+    b.className = "entry" + (currentView===it.id?" active":"");
+    b.innerHTML = `<span>${it.label}</span>`;
+    b.onclick = ()=>{ currentView = it.id; render(); window.scrollTo({top:0,behavior:"smooth"}); };
+    navEl.appendChild(b);
+  });
+
+  const divider = document.createElement("div");
+  divider.className = "nav-divider";
+  divider.textContent = t().navLessonsDivider;
+  navEl.appendChild(divider);
+
+  TOPICS.forEach((topic,i)=>{
+    const b = document.createElement("button");
+    b.className = "entry" + (currentView===topic.id?" active":"");
+    b.innerHTML = `<span class="num">${String(i+1).padStart(2,"0")}</span><span>${topic[LANG].title}</span>`;
+    b.onclick = ()=>{ currentView = topic.id; render(); window.scrollTo({top:0,behavior:"smooth"}); };
+    navEl.appendChild(b);
+  });
+}
+
+/* ============ HOME ============ */
+function renderHome(){
+  const totalQuestions = TOPICS.reduce((a,tp)=>a+tp.quiz.length,0);
+  let html = `
+  <div class="hero">
+    <h2>${t().heroTitle}</h2>
+    <p>${t().heroBody}</p>
+    <div class="stat-row">
+      <div class="stat"><b>${TOPICS.length}</b><span>${t().statLessons}</span></div>
+      <div class="stat"><b>${totalQuestions}</b><span>${t().statQuestions}</span></div>
+      <div class="stat"><b>${SCAM_ITEMS.length}</b><span>${t().statScamExamples}</span></div>
+    </div>
+  </div>
+
+  <p class="section-heading">${t().toolsHeading}</p>
+  <div class="card-grid" id="tools-grid">
+    <div class="info-card" data-id="simulator"><span class="num">${t().navSimulator}</span><h3>${t().simCardTitle}</h3><p>${t().simCardDesc}</p></div>
+    <div class="info-card" data-id="emergency"><span class="num">${t().navEmergency}</span><h3>${t().emergencyCardTitle}</h3><p>${t().emergencyCardDesc}</p></div>
+    <div class="info-card" data-id="checklist"><span class="num">${t().navChecklist}</span><h3>${t().checklistCardTitle}</h3><p>${t().checklistCardDesc}</p></div>
+  </div>
+
+  <p class="section-heading">${t().lessonsHeading}</p>
+  <div class="card-grid" id="lessons-grid">`;
+  TOPICS.forEach((topic,i)=>{
+    html += `
+    <div class="info-card" data-id="${topic.id}">
+      <span class="num">${String(i+1).padStart(2,"0")}</span>
+      <h3>${topic[LANG].title}</h3>
+      <p>${topic[LANG].short}</p>
+    </div>`;
+  });
+  html += `</div>`;
+  mainEl.innerHTML = html;
+  mainEl.querySelectorAll(".info-card").forEach(card=>{
+    card.onclick = ()=>{ currentView = card.dataset.id; render(); window.scrollTo({top:0,behavior:"smooth"}); };
+  });
+}
+
+/* ============ TOPIC / QUIZ ============ */
+function renderTopic(topic, idx){
+  const L = topic[LANG];
+  let html = `
+  <div class="topic-view">
+    <p class="kicker">${t().entryLabel(idx+1, TOPICS.length)}</p>
+    <h2>${L.title}</h2>
+    <p class="lede">${L.lede}</p>
+
+    <div class="rules">
+      <div class="col do"><h4>${t().doLabel}</h4><ul>${L.doList.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <div class="col dont"><h4>${t().dontLabel}</h4><ul>${L.dontList.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+    </div>
+
+    <div class="casefile" data-label="${t().caseFileLabel}">
+      <p class="case-title">${L.caseTitle}</p>
+      <p>${L.caseBody}</p>
+      <p class="moral">${L.caseMoral}</p>
+    </div>
+
+    <div class="quiz-block">
+      <h3>${t().selfCheckHeading}</h3>
+      <p class="sub">${t().selfCheckSub(topic.quiz.length)}</p>
+      <div id="q-list"></div>
+      <div class="quiz-actions">
+        <button class="btn-primary" id="check-btn">${t().checkBtn}</button>
+        <button class="btn-secondary" id="retry-btn" style="display:none;">${t().retryBtn}</button>
+      </div>
+      <div class="quiz-result" id="quiz-result"></div>
+    </div>
+  </div>`;
+  mainEl.innerHTML = html;
+
+  const qList = document.getElementById("q-list");
+  topic.quiz.forEach((q,qi)=>{
+    const qL = q[LANG];
+    const qDiv = document.createElement("div");
+    qDiv.className = "q-item";
+    qDiv.dataset.qi = qi;
+    qDiv.innerHTML = `
+      <p class="q-text">${qi+1}. ${qL.q}</p>
+      ${qL.opts.map((opt,oi)=>`
+        <label class="opt" data-oi="${oi}">
+          <input type="radio" name="q${qi}" value="${oi}">
+          <span>${opt}</span>
+        </label>`).join("")}
+      <div class="feedback"></div>
+    `;
+    qList.appendChild(qDiv);
+  });
+
+  const checkBtn = document.getElementById("check-btn");
+  const retryBtn = document.getElementById("retry-btn");
+
+  function gradeQuiz(){
+    let score = 0;
+    let allAnswered = true;
+    topic.quiz.forEach((q,qi)=>{
+      const selected = qList.querySelector(`input[name="q${qi}"]:checked`);
+      if(!selected){ allAnswered = false; }
+    });
+    if(!allAnswered){
+      alert(t().pleaseAnswerAll);
+      return;
+    }
+    topic.quiz.forEach((q,qi)=>{
+      const selected = qList.querySelector(`input[name="q${qi}"]:checked`);
+      const qDiv = qList.querySelector(`.q-item[data-qi="${qi}"]`);
+      const chosen = parseInt(selected.value);
+      const isCorrect = chosen === q.correct;
+      if(isCorrect) score++;
+      qDiv.classList.add("answered", isCorrect ? "correct":"wrong");
+      qDiv.querySelectorAll(".opt").forEach(optEl=>{
+        const oi = parseInt(optEl.dataset.oi);
+        optEl.querySelector("input").disabled = true;
+        if(oi === chosen) optEl.classList.add("chosen");
+        if(oi === q.correct) optEl.classList.add("correct-answer");
+      });
+      const fb = qDiv.querySelector(".feedback");
+      fb.textContent = (isCorrect ? t().correctPrefix : t().wrongPrefix) + q[LANG].explain;
+    });
+
+    quizState[topic.id] = {submitted:true, score};
+
+    const resultBox = document.getElementById("quiz-result");
+    resultBox.textContent = t().scoreLabel(score, topic.quiz.length);
+    resultBox.classList.add("show");
+
+    checkBtn.style.display = "none";
+    retryBtn.style.display = "inline-block";
+  }
+
+  checkBtn.onclick = gradeQuiz;
+  retryBtn.onclick = ()=>{ renderTopic(topic, idx); };
+}
+
+/* ============ SCAM SIMULATOR ============ */
+function renderSimulator(){
+  let html = `
+  <div class="tool-view">
+    <h2>${t().simHeading}</h2>
+    <p class="lede">${t().simSub}</p>
+    <div class="sim-list" id="sim-list"></div>
+    <div class="quiz-actions" style="margin-top:20px;">
+      <button class="btn-secondary" id="sim-reset-btn">${t().simResetBtn}</button>
+    </div>
+  </div>`;
+  mainEl.innerHTML = html;
+
+  const simList = document.getElementById("sim-list");
+
+  function renderSimCard(item, i){
+    const L = item[LANG];
+    const st = simState[i];
+    const card = document.createElement("div");
+    card.className = "sim-card";
+    card.dataset.i = i;
+    card.innerHTML = `
+      <span class="sim-type-badge">${t().simTypeLabels[item.type]}</span>
+      <div class="sim-message">${L.text}</div>
+      <div class="sim-actions">
+        <button class="sim-btn scam-btn" data-choice="scam">${t().simScamBtn}</button>
+        <button class="sim-btn safe-btn" data-choice="safe">${t().simSafeBtn}</button>
+      </div>
+      <div class="sim-feedback"></div>
+    `;
+    simList.appendChild(card);
+
+    function applyState(){
+      const scamBtn = card.querySelector(`.scam-btn`);
+      const safeBtn = card.querySelector(`.safe-btn`);
+      const fb = card.querySelector(`.sim-feedback`);
+      if(st.answered){
+        scamBtn.disabled = true;
+        safeBtn.disabled = true;
+        scamBtn.classList.toggle("chosen", st.chosen === "scam");
+        safeBtn.classList.toggle("chosen", st.chosen === "safe");
+        const isCorrect = st.chosen === item.answer;
+        card.classList.toggle("correct", isCorrect);
+        card.classList.toggle("wrong", !isCorrect);
+        fb.innerHTML = `<b>${isCorrect ? t().simCorrectLabel : t().simWrongLabel}</b>${L.explain}`;
+      } else {
+        scamBtn.disabled = false;
+        safeBtn.disabled = false;
+        scamBtn.classList.remove("chosen");
+        safeBtn.classList.remove("chosen");
+        card.classList.remove("correct","wrong");
+        fb.innerHTML = "";
+      }
+    }
+
+    card.querySelectorAll(".sim-btn").forEach(btn=>{
+      btn.onclick = ()=>{
+        if(st.answered) return;
+        st.answered = true;
+        st.chosen = btn.dataset.choice;
+        applyState();
+      };
+    });
+
+    applyState();
+  }
+
+  SCAM_ITEMS.forEach((item,i)=>renderSimCard(item,i));
+
+  document.getElementById("sim-reset-btn").onclick = ()=>{
+    simState.forEach(s=>{ s.answered=false; s.chosen=null; });
+    renderSimulator();
+  };
+}
+
+/* ============ EMERGENCY HELP ============ */
+function renderEmergency(){
+  let html = `
+  <div class="tool-view">
+    <h2>${t().emergencyHeading}</h2>
+    <p class="lede">${t().emergencySub}</p>
+
+    <div class="helpline-box">
+      <div class="helpline-number">1930</div>
+      <div class="helpline-text">
+        <h4>${t().helplineTitle}</h4>
+        <p>${t().helplineSub}</p>
+      </div>
+    </div>
+
+    <div class="emergency-steps">
+      ${EMERGENCY_STEPS.map((s,i)=>`
+        <div class="emergency-step">
+          <span class="step-num">${String(i+1).padStart(2,"0")}</span>
+          <p>${s[LANG]}</p>
+        </div>`).join("")}
+    </div>
+  </div>`;
+  mainEl.innerHTML = html;
+}
+
+/* ============ CHECKLIST ============ */
+function renderChecklist(){
+  let html = `
+  <div class="tool-view">
+    <h2>${t().checklistHeading}</h2>
+    <p class="lede">${t().checklistSub}</p>
+    <p class="checklist-counter" id="checklist-counter"></p>
+    <div class="checklist-items" id="checklist-items"></div>
+<div class="checklist-complete" id="checklist-complete-message" role="status" aria-live="polite">
+  <div class="complete-title">Excellent! You’ve completed your Digital Safety Checklist. 🎉</div>
+  <p>You’re now better prepared to stay safe online. 🔐</p>
+</div>
+  </div>`;
+  mainEl.innerHTML = html;
+
+  const container = document.getElementById("checklist-items");
+  const counterEl = document.getElementById("checklist-counter");
+
+  function updateCounter(){
+    const checked = checklistState.filter(Boolean).length;
+    counterEl.textContent = t().checklistCounter(checked, CHECKLIST_ITEMS.length);
+  }
+
+  CHECKLIST_ITEMS.forEach((item,i)=>{
+    const L = item[LANG];
+    const row = document.createElement("label");
+    row.className = "checklist-item" + (checklistState[i] ? " checked":"");
+    row.innerHTML = `
+      <input type="checkbox" ${checklistState[i] ? "checked":""}>
+      <div>
+        <p class="ci-title">${L.title}</p>
+        <p class="ci-desc">${L.desc}</p>
+      </div>
+    `;
+    row.querySelector("input").onchange = (e)=>{
+      checklistState[i] = e.target.checked;
+      row.classList.toggle("checked", e.target.checked);
+      updateCounter();
+    };
+    container.appendChild(row);
+  });
+
+  updateCounter();
+}
+
+/* ============ MASTER RENDER ============ */
+function render(){
+  taglineEl.textContent = t().tagline;
+  langBtn.innerHTML = `<span class="arrow">A/अ</span>${t().toggleTarget}`;
+  footerEl.textContent = t().footer;
+
+  buildNav();
+
+  if(currentView === "home"){
+    renderHome();
+  } else if(currentView === "simulator"){
+    renderSimulator();
+  } else if(currentView === "emergency"){
+    renderEmergency();
+  } else if(currentView === "checklist"){
+    renderChecklist();
+  } else {
+    const idx = TOPICS.findIndex(tp=>tp.id===currentView);
+    renderTopic(TOPICS[idx], idx);
+  }
+}
+
+setLangFonts();
+render();
+</script>
+
+<script>
+document.addEventListener("change", function(e){
+  const checkbox = e.target;
+  if (!checkbox.matches(".checklist-item input[type='checkbox']")) return;
+
+  const items = document.querySelectorAll(".checklist-item input[type='checkbox']");
+  const message = document.getElementById("checklist-complete-message");
+  if (!message || !items.length) return;
+
+  const allDone = Array.from(items).every(item => item.checked);
+  message.classList.toggle("show", allDone);
+});
+</script>
+
+</body>
+</html>
